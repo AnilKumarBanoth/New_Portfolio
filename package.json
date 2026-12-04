@@ -1,0 +1,37 @@
+{
+  "name": "banoth-anil-kumar-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal Engineering Studio & Portfolio of Banoth Anil Kumar",
+  "scripts": {
+    "dev": "node scripts/sync-assets.mjs && vite",
+    "build": "node scripts/sync-assets.mjs && tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit",
+    "sync:assets": "node scripts/sync-assets.mjs",
+    "generate:cv": "node scripts/generate-cv.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "framer-motion": "^14.14.0",
+    "lucide-react": "^1.83.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "sql.js": "^1.17.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/pdfkit": "^0.17.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "pdfkit": "^0.21.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0"
+  }
+}

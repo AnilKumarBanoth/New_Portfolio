@@ -1,0 +1,7 @@
+# RFC 9116 Responsible Security Disclosure Metadata
+Contact: mailto:anilbanoth.nayak@gmail.com
+Contact: https://www.linkedin.com/in/90146anilkumar/
+Canonical: https://anilbanoth.dev/.well-known/security.txt
+Preferred-Languages: en
+Expires: 2027-12-31T23:59:59.000Z
+Policy: https://anilbanoth.dev/?role=security#notes

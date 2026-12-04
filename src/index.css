@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Instrument Serif", "Fraunces", Georgia, serif;
+  --font-serif: "Fraunces", "Instrument Serif", Georgia, serif;
+  --font-sans: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ivory: #F6F4EC;
+  --color-cream: #EFEDE2;
+  --color-forest: #244B3C;
+  --color-sage: #879F83;
+  --color-meadow: #DDE8D9;
+  --color-mist: #A8C5C7;
+  --color-terracotta: #C57C56;
+  --color-charcoal: #26332D;
+  --color-muted: #54635A;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    /* Living Landscape Core Palette Tokens */
+    --bg-ivory: #F6F4EC;
+    --bg-cream: #EFEDE2;
+    --bg-meadow: #DDE8D9;
+    --bg-card: rgba(255, 254, 250, 0.9);
+    --bg-card-solid: #FFFEFA;
+
+    --forest-primary: #244B3C;
+    --forest-hover: #1B3B2F;
+    --sage-secondary: #879F83;
+    --mist-water: #A8C5C7;
+    --terracotta: #C57C56;
+    --terracotta-ink: #9E5532;
+
+    --ink-primary: #26332D;
+    --ink-secondary: #3D4E45;
+    --ink-muted: #54635A;
+
+    --border-soft: rgba(36, 75, 60, 0.13);
+    --border-strong: rgba(36, 75, 60, 0.28);
+
+    --shadow-soft: 0 10px 28px -8px rgba(36, 75, 60, 0.08), 0 2px 6px -2px rgba(36, 75, 60, 0.04);
+    --shadow-elevated: 0 20px 44px -14px rgba(36, 75, 60, 0.14), 0 4px 12px -2px rgba(36, 75, 60, 0.06);
+
+    --radius-card: 1.5rem;
+    --radius-inner: 1rem;
+    --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Accessible visible focus rings across keyboard navigation */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--forest-primary);
+    outline-offset: 3px;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-ivory);
+    color: var(--ink-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-ivory);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  h3,
+  h4 {
+    font-family: var(--font-sans);
+  }
+}
+
+/* Living Landscape Surface Primitives */
+.landscape-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: border-color 260ms var(--ease-calm), box-shadow 260ms var(--ease-calm), transform 260ms var(--ease-calm);
+}
+
+.landscape-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-elevated);
+}
+
+.landscape-pill {
+  background: rgba(255, 254, 250, 0.82);
+  border: 1px solid var(--border-soft);
+  color: var(--ink-primary);
+}
+
+.landscape-code-panel {
+  background: #1D352B;
+  color: #F6F4EC;
+  border: 1px solid rgba(168, 197, 199, 0.24);
+}
+
+/* Subtle atmospheric mist drift (paused automatically under reduced motion / hidden tab) */
+@keyframes mistDriftSlow {
+  0%,
+  100% {
+    transform: translate3d(-1.5%, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(1.5%, -0.8%, 0) scale(1.02);
+  }
+}
+
+.animate-mist-drift {
+  animation: mistDriftSlow 22s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+  .animate-mist-drift {
+    animation: none !important;
+  }
+}
+
+/* Calm High-Contrast Reading Mode (optional secondary accessibility setting) */
+html[data-recruiter="true"] * {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+}
+
+html[data-recruiter="true"] .landscape-card {
+  background: #FFFEFA !important;
+  border-color: rgba(36, 75, 60, 0.32) !important;
+  backdrop-filter: none !important;
+}
