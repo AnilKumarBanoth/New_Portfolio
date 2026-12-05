@@ -51,7 +51,7 @@ doc
   .font('Helvetica-Bold')
   .fontSize(9.0)
   .fillColor(MUTED)
-  .text('DATABASE ADMINISTRATION | DATABASE / SQL ENGINEER | SOFTWARE ENGINEER | UI/UX DESIGN');
+  .text('SOFTWARE TRAINEE / JUNIOR SOFTWARE ENGINEER | FULL-STACK | SQL & DATABASES | UI/UX');
 doc.moveDown(0.12);
 doc
   .font('Helvetica')
@@ -62,7 +62,7 @@ doc
   .font('Helvetica')
   .fontSize(8.3)
   .fillColor(MUTED)
-  .text(`anilbanoth.dev  |  github.com/${PERSON.githubHandle}  |  linkedin.com/in/90146anilkumar  |  x.com/AnilNayak525136`);
+  .text(`new-portfolio-brown-omega.vercel.app  |  github.com/${PERSON.githubHandle}  |  linkedin.com/in/90146anilkumar`);
 
 sectionHeading('Summary');
 doc
