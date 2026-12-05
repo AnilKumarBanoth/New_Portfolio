@@ -13,8 +13,10 @@ export function DesignBeforeAfterSlider() {
   const [splitPercent, setSplitPercent] = useState(50);
   const item = FIGMA_PROJECTS[selectedIdx];
 
-  const hasAfterImg = EXISTING_ASSET_PATHS.has(item.afterAssetPath);
-  const hasBeforeImg = EXISTING_ASSET_PATHS.has(item.beforeAssetPath);
+  const hasAfterImg =
+    item.afterAssetPath.startsWith('/images/') || EXISTING_ASSET_PATHS.has(item.afterAssetPath);
+  const hasBeforeImg =
+    item.beforeAssetPath.startsWith('/images/') || EXISTING_ASSET_PATHS.has(item.beforeAssetPath);
 
   return (
     <div className="landscape-card rounded-3xl p-6">

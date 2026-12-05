@@ -135,6 +135,40 @@
   * {
     scroll-behavior: auto !important;
   }
+
+  .hero-float-3d {
+    animation: none !important;
+  }
+}
+
+@keyframes heroFloatGentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.hero-float-3d {
+  animation: heroFloatGentle 7s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (max-width: 767px) {
+  .hero-float-3d {
+    animation: none;
+  }
+}
+
+.card-tilt-3d {
+  transition: transform 340ms var(--ease-calm), box-shadow 340ms var(--ease-calm), border-color 280ms var(--ease-calm);
+  transform-style: preserve-3d;
+}
+
+@media (hover: hover) and (min-width: 1024px) {
+  .card-tilt-3d:hover {
+    transform: perspective(1100px) rotateX(1.5deg) rotateY(-1.8deg) translateY(-4px);
+  }
 }
 
 html[data-recruiter="true"] * {

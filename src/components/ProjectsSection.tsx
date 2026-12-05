@@ -26,7 +26,7 @@ function ProjectCard({
   onOpenCaseStudy: (project: ProjectCaseStudy) => void;
 }) {
   return (
-    <article className="landscape-card group flex flex-col justify-between rounded-3xl p-6">
+    <article className="landscape-card card-tilt-3d group flex flex-col justify-between rounded-3xl p-6">
       <div>
         <ProjectVisualPreview kind={project.visualKind} />
 

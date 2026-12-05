@@ -1,36 +1,40 @@
 # Missing Inputs, Application Screenshots & Pending Verifications (`/docs/MISSING.md`)
 
-Everything awaiting real application screenshots, raw Figma exports, or credential verification links is tracked honestly here—never fabricated in code or UI.
+Everything awaiting real application screenshots, early wireframe exports, or credential verification links is tracked honestly here—never fabricated in code or UI.
 
 ---
 
-## 1. Missing Source Files
-- `/inputs/Master_CV.pdf` — Portfolio data and `public/Banoth_Anil_Kumar_CV.pdf` are synced from audited CV records in `CONTENT_AUDIT.md`. Supply your latest Master CV if additional roles or details need updates.
+## 1. Visual Assets Already Active & Verified
+- **Hero 3D Digital Workspace**: `/images/hero/hero-3d-workspace.jpg` (3D studio render paired with verified portrait `/assets/profile/anil-portrait.webp`)
+- **Jalaganga Borewells ERP (Borewell Master)**: Genuine Vercel live capture `/images/projects/borewell-master/live-app-screenshot.png` + `/images/projects/borewell-master/borewell-3d-dashboard.jpg` + `/images/projects/jalaganga-erp.jpg`
+- **Other 5 Verified Projects**: Project-specific 3D technical artwork + real repository SQL/Prisma/MongoDB/Spring Boot architecture diagrams (`stratapulse`, `amrutam-partitioning-3d`, `hrone-attendance-3d`, `enterprise-hr-3d`, `taskflow-pro`)
+- **DBA 3D Architecture Showcase**: 6 dedicated 3D visuals (`/images/dba/`) + interactive CSS-3D InnoDB Cluster explorer (`InteractiveDbaCluster3D.tsx`)
+- **Figma Device Mockups**: Visual UI mockups (`/images/figma/figma-flowpay.jpg`, `figma-bloomify.jpg`, `figma-fitness.jpg`, `figma-makeup.jpg`) + verified interactive Figma prototype links
+- **Education Editorial Visual**: `/images/education/degree-credentials-3d.jpg` (no fake institution seals or certificates)
 
 ---
 
-## 2. Application Screenshots (`/public/assets/projects/`)
-Projects currently render genuine repository-derived **Database Schema & Architecture Blueprints** (`ProjectVisualPreview.tsx`) rather than fake UI screens until actual application screenshots are added:
+## 2. Pending Real Application Screenshots
+Projects without live unauthenticated UI deployments display bespoke 3D illustrations and genuine code-derived schemas until local UI screenshots are captured:
 
-| Project | Destination Folder & Suggested Files | Current Visual Behavior |
+| Project | Pending Live UI Screen | Current Visual Behavior |
 | --- | --- | --- |
-| **Jalaganga Borewells ERP (Borewell Master)** | `public/assets/projects/jalaganga-borewells-erp/` (`calculator.webp`, `ledger.webp`) | PostgreSQL `database/schema.sql` & Zod offline-sync architecture diagram (Live Vercel link active) |
-| **StrataPulse** | `public/assets/projects/stratapulse/` (`command-center.webp`, `incident-audit.webp`) | Prisma 6 schema (`MonitorCheck`, `Incident`, `AuditLog`) & SSRF CIDR guard diagram |
-| **Amrutam Telemedicine Backend** | `public/assets/projects/amrutam-telemedicine-backend/` (`schema.webp`) | `sql/02_partitioning.sql` & `03_indexes_and_constraints.sql` (partial + GIN indexes) diagram |
-| **HROne Attendance & Analytics API** | `public/assets/projects/hrone-attendance-api/` (`swagger.webp`) | MongoDB compound unique index (`{emp_code, date}`) & `$setWindowFields` pipeline diagram |
-| **Enterprise HR Management** | `public/assets/projects/enterprise-hr/` (`directory.webp`) | Spring Boot 3 JPA + Angular + H2/MySQL/PostgreSQL profile architecture diagram |
-| **TaskFlow Pro** | `public/assets/projects/taskflow-pro/` (`dashboard.webp`) | MERN + JWT/bcrypt user-scoped MongoDB architecture diagram |
+| **Jalaganga Borewells ERP (Authenticated views)** | Authenticated calculator & payment ledger views behind login | Live Vercel sign-in screenshot + 3D Concept + `database/schema.sql` ERD |
+| **StrataPulse** | Live Next.js 15 SRE Command Center & Incident Timeline UI | 3D cluster telemetry artwork + Prisma schema diagram |
+| **Amrutam Telemedicine Backend** | Local psql / Swagger / Jest execution screenshot | 3D partitioning artwork + `sql/02_partitioning.sql` diagram |
+| **HROne Attendance & Analytics API** | Local FastAPI Swagger `/docs` screenshot | 3D chronometer/unique-key artwork + MongoDB index diagram |
+| **Enterprise HR Management** | Local Angular + Spring Boot employee table UI | 3D relational matrix artwork + Spring Boot 3 architecture diagram |
+| **TaskFlow Pro** | Local React task board screenshot | 3D task cards & lock artwork + MERN JWT isolation diagram |
 
 ---
 
-## 3. UI/UX Design Exports (`/public/assets/design/`)
-- `public/assets/design/` (`flowpay-before.webp`, `flowpay-after.webp`, `bloomify-before.webp`, `bloomify-after.webp`, `fitness-before.webp`, `fitness-after.webp`, `makeup-before.webp`, `makeup-after.webp`) — Live Figma prototype embeds work directly for `Bloomify`, `Fitness App`, and `Makeup Kit`; export `.webp` screen captures into `public/assets/design/` to replace conceptual previews and structural comparison cards.
-
-After placing `.webp` or `.avif` captures in `public/assets/...`, run `npm run sync:assets` (runs automatically on `npm run dev` and `npm run build`).
+## 3. UI/UX Early Wireframe Captures & Unverified External Projects
+- `public/assets/design/` (`*-before.webp` early wireframes): Early structural wireframe cards are rendered cleanly in `DesignBeforeAfterSlider.tsx` alongside visual Figma mockups until raw `.webp` wireframe exports are dropped into `/public/assets/design/`.
+- **World to India Data Centre Map (`world-to-india-dc-map`)**: Not listed on the portfolio project grid because no verified GitHub repository or live deployment exists for it under `https://github.com/AnilKumarBanoth`.
 
 ---
 
 ## 4. Certificates & Operational Verifications
-1. **Google Cloud Certification (`src/data/profile.ts`)**: Supply exact Google Cloud badge/course title, completion year, and official verification URL.
+1. **Google Cloud Coursework (`src/data/profile.ts`)**: Supply exact Google Cloud badge/course title, completion year, and official verification URL.
 2. **NPTEL Cloud Computing (`src/data/profile.ts`)**: Supply issue year and official NPTEL verification URL.
-3. **DBA Internship Incident Notes (`src/components/DbaExperienceSection.tsx`)**: Operational troubleshooting examples (`CrashLoopBackOff`, `Terminating` pods, `Prometheus/PMM`) are honestly framed as operational checks and technical explorations; update if you have specific non-confidential log excerpts or approved notes to share.
+3. **DBA Internship Incident Notes (`src/components/DbaExperienceSection.tsx`)**: Operational troubleshooting examples (`CrashLoopBackOff`, `Terminating` pods, `Prometheus/PMM`) remain framed honestly as trainee operational checks and conceptual explorations.

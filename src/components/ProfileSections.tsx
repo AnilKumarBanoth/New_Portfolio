@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from './BrandIcons';
 import { TechIcon } from './TechIcons';
+import { DesignBeforeAfterSlider } from './DesignBeforeAfterSlider';
 import {
   CERTIFICATIONS,
   EDUCATION,
@@ -32,24 +33,34 @@ export function AboutSection() {
   return (
     <section id="about" className="border-b border-[#244B3C]/12 bg-transparent py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="landscape-card rounded-3xl p-6 sm:p-8">
-          <p className="text-[0.9rem] font-bold uppercase tracking-[0.16em] text-[#9E5532]">
-            About
-          </p>
-          <h2 className="mt-2 font-display font-normal text-[#26332D]">
-            Engineering web applications backed by solid SQL &amp; database habits.
-          </h2>
-          <p className="mt-3 text-[1.05rem] leading-[1.7] text-[#26332D]">
-            I am a Computer Science &amp; Engineering graduate (B.Tech 2026, Lovely Professional
-            University) aiming for Software Trainee, Junior Software Engineer, and Database roles.
-            During my internship at Vision Waves Technologies (Jun–Aug 2026), I worked across MySQL,
-            InnoDB Cluster, ClickHouse, PostgreSQL, backups, and Linux/Kubernetes diagnostics—and I
-            apply those data modeling habits directly in my React, Node.js, FastAPI, and Spring Boot
-            projects.
-          </p>
-          <p className="mt-4 rounded-2xl border border-[#244B3C]/12 bg-[#EFEDE2]/85 px-4 py-3 text-[0.95rem] leading-[1.6] text-[#3D4E45]">
-            <strong className="text-[#26332D]">Additional Work Note:</strong> {PERSON.partTimeNote}
-          </p>
+        <div className="landscape-card relative overflow-hidden rounded-3xl p-6 sm:p-8">
+          <img
+            src="/images/editorial-backdrop.jpg"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-25"
+          />
+          <div className="relative z-10">
+            <p className="text-[0.9rem] font-bold uppercase tracking-[0.16em] text-[#9E5532]">
+              About
+            </p>
+            <h2 className="mt-2 font-display font-normal text-[#26332D]">
+              Engineering web applications backed by solid SQL &amp; database habits.
+            </h2>
+            <p className="mt-3 text-[1.05rem] leading-[1.7] text-[#26332D]">
+              I am a Computer Science &amp; Engineering graduate (B.Tech 2026, Lovely Professional
+              University) aiming for Software Trainee, Junior Software Engineer, and Database roles.
+              During my internship at Vision Waves Technologies (Jun–Aug 2026), I worked across MySQL,
+              InnoDB Cluster, ClickHouse, PostgreSQL, backups, and Linux/Kubernetes diagnostics—and I
+              apply those data modeling habits directly in my React, Node.js, FastAPI, and Spring Boot
+              projects.
+            </p>
+            <p className="mt-4 rounded-2xl border border-[#244B3C]/12 bg-[#EFEDE2]/90 px-4 py-3 text-[0.95rem] leading-[1.6] text-[#3D4E45]">
+              <strong className="text-[#26332D]">Additional Work Note:</strong> {PERSON.partTimeNote}
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -64,6 +75,7 @@ const LEVEL_STYLES: Record<SkillLevelTag, string> = {
 
 export function SkillsSection() {
   const [designPreviewOpen, setDesignPreviewOpen] = useState(false);
+  const [showWireframeCompare, setShowWireframeCompare] = useState(false);
 
   return (
     <section id="skills" className="border-t border-[#244B3C]/12 bg-transparent py-14 sm:py-18">
@@ -151,7 +163,7 @@ export function SkillsSection() {
                 aria-expanded={designPreviewOpen}
                 className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-[#244B3C]/22 bg-[#FFFEFA] px-4 py-2 text-[0.9rem] font-semibold text-[#244B3C] transition hover:border-[#244B3C]"
               >
-                <span>{designPreviewOpen ? 'Hide Figma Links' : 'View Figma Prototypes'}</span>
+                <span>{designPreviewOpen ? 'Hide Figma Previews' : 'View Figma Mockups'}</span>
                 {designPreviewOpen ? (
                   <ChevronUp className="h-4 w-4" aria-hidden="true" />
                 ) : (
@@ -161,35 +173,65 @@ export function SkillsSection() {
             </div>
 
             {designPreviewOpen && (
-              <div className="mt-4 grid gap-3 border-t border-[#244B3C]/12 pt-4 sm:grid-cols-2 lg:grid-cols-4">
-                {FIGMA_PROJECTS.map((item) => (
-                  <div
-                    key={item.id}
-                    className="flex flex-col justify-between rounded-xl border border-[#244B3C]/12 bg-[#FFFEFA] p-4"
-                  >
-                    <div>
-                      <div className="text-[0.82rem] font-bold uppercase tracking-wider text-[#9E5532]">
-                        {item.domain}
+              <div className="mt-5 space-y-5 border-t border-[#244B3C]/12 pt-5">
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  {FIGMA_PROJECTS.map((item) => (
+                    <div
+                      key={item.id}
+                      className="card-tilt-3d group flex flex-col justify-between rounded-2xl border border-[#244B3C]/12 bg-[#FFFEFA] p-3.5 shadow-xs"
+                    >
+                      <div>
+                        {/* Polished Device Mockup Bezel */}
+                        <div className="overflow-hidden rounded-xl border-2 border-[#1E293B]/85 bg-[#0F172A] p-1 shadow-[0_14px_24px_-12px_rgba(15,23,42,0.45)]">
+                          <img
+                            src={item.imageUrl}
+                            alt={item.imageAlt}
+                            width={960}
+                            height={540}
+                            loading="lazy"
+                            decoding="async"
+                            className="aspect-video w-full rounded-lg object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                          />
+                        </div>
+                        <div className="mt-3 text-[0.8rem] font-bold uppercase tracking-wider text-[#9E5532]">
+                          {item.domain}
+                        </div>
+                        <div className="mt-1 text-[0.95rem] font-bold leading-snug text-[#26332D]">
+                          {item.title}
+                        </div>
                       </div>
-                      <div className="mt-1 text-[0.96rem] font-bold text-[#26332D]">
-                        {item.title}
-                      </div>
+                      {item.figmaPrototypeUrl ? (
+                        <a
+                          href={item.figmaPrototypeUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-3 inline-flex items-center gap-1 text-[0.88rem] font-semibold text-[#244B3C] hover:underline"
+                        >
+                          <span>Open Figma Prototype</span>
+                          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                        </a>
+                      ) : (
+                        <span className="mt-3 text-[0.85rem] text-[#4E5E55]">Figma Design Preview</span>
+                      )}
                     </div>
-                    {item.figmaPrototypeUrl ? (
-                      <a
-                        href={item.figmaPrototypeUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-3 inline-flex items-center gap-1 text-[0.88rem] font-semibold text-[#244B3C] hover:underline"
-                      >
-                        <span>Open Prototype</span>
-                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
-                    ) : (
-                      <span className="mt-3 text-[0.85rem] text-[#4E5E55]">Figma Design Spec</span>
-                    )}
-                  </div>
-                ))}
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#244B3C]/12 bg-[#FFFEFA]/85 px-4 py-3">
+                  <p className="text-[0.9rem] text-[#3D4E45]">
+                    Want to compare wireframe structure against the final UI mockups?
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setShowWireframeCompare((p) => !p)}
+                    aria-expanded={showWireframeCompare}
+                    className="rounded-full border border-[#244B3C]/20 bg-[#DDE8D9]/75 px-3.5 py-1.5 text-[0.86rem] font-semibold text-[#244B3C] transition hover:bg-[#244B3C] hover:text-[#F6F4EC]"
+                  >
+                    {showWireframeCompare ? 'Hide Wireframe Comparison' : 'Open Wireframe Comparison'}
+                  </button>
+                </div>
+
+                {showWireframeCompare && <DesignBeforeAfterSlider />}
               </div>
             )}
           </div>
@@ -207,12 +249,34 @@ export function EducationSection() {
     >
       <div className="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
         <div className="landscape-card rounded-3xl p-6 sm:p-8">
-          <p className="text-[0.9rem] font-bold uppercase tracking-[0.16em] text-[#244B3C]">
-            Education &amp; Certificates
-          </p>
-          <h2 className="mt-2 font-display font-normal text-[#26332D]">
-            Academic Degree &amp; Verified Coursework
-          </h2>
+          <div className="grid items-center gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="text-[0.9rem] font-bold uppercase tracking-[0.16em] text-[#244B3C]">
+                Education &amp; Certificates
+              </p>
+              <h2 className="mt-2 font-display font-normal text-[#26332D]">
+                Academic Degree &amp; Verified Coursework
+              </h2>
+              <p className="mt-2 text-[0.98rem] leading-[1.6] text-[#3D4E45]">
+                Computer Science &amp; Engineering undergraduate training paired with verified
+                coursework and hands-on cloud/UI credentials.
+              </p>
+            </div>
+
+            <div className="lg:col-span-5">
+              <figure className="overflow-hidden rounded-2xl border border-[#244B3C]/15 bg-[#EFEDE2] shadow-sm">
+                <img
+                  src="/images/education/degree-credentials-3d.jpg"
+                  alt="3D editorial still life of an academic graduation cap resting on an open computer science textbook beside a frosted glass credential prism"
+                  width={1376}
+                  height={768}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[16/9] w-full object-cover object-center"
+                />
+              </figure>
+            </div>
+          </div>
 
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             {EDUCATION.map((edu) => (
@@ -312,6 +376,18 @@ export function ContactSection() {
       id="contact"
       className="relative overflow-hidden border-t border-white/15 bg-transparent py-16 sm:py-20"
     >
+      {/* Subtle twilight landscape visual framing the final contact chapter */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <img
+          src="/images/landscape/sunset-horizon-1600.webp"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover object-bottom opacity-25"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0E2433]/30 via-[#0E2433]/50 to-[#081523]/75" />
+      </div>
+
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="landscape-card max-w-2xl rounded-3xl p-6 sm:p-8">
           <p className="text-[0.9rem] font-bold uppercase tracking-[0.16em] text-[#9E5532]">

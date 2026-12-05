@@ -34,6 +34,15 @@ export interface ProjectProofSpec {
   verificationNote: string;
 }
 
+export interface ProjectVisualMedia {
+  primaryUrl: string;
+  primaryAlt: string;
+  primaryBadge: string;
+  secondaryUrl?: string;
+  secondaryAlt?: string;
+  secondaryBadge?: string;
+}
+
 export interface ProjectCaseStudy {
   slug: string;
   title: string;
@@ -45,6 +54,7 @@ export interface ProjectCaseStudy {
   year: string;
   originNote: string;
   visualKind: ProjectVisualKind;
+  visualMedia: ProjectVisualMedia;
   problem: string;
   role: string;
   process: string[];
@@ -84,6 +94,14 @@ export const PROJECTS: ProjectCaseStudy[] = [
     year: '2026',
     originNote: 'Live Vercel Deployment · GitHub Source Inspected',
     visualKind: 'jalaganga-erp',
+    visualMedia: {
+      primaryUrl: '/images/projects/borewell-master/borewell-3d-dashboard.jpg',
+      primaryAlt: '3D studio dashboard illustration representing Borewell Master business calculations, ledger cards, and PostgreSQL storage',
+      primaryBadge: '3D Dashboard Concept',
+      secondaryUrl: '/images/projects/borewell-master/live-app-screenshot.png',
+      secondaryAlt: 'Live application screenshot captured from jalaganga-borewells-management-p2cv.vercel.app showing Borewell Master enterprise sign-in and demo tiers',
+      secondaryBadge: 'Live App Screenshot',
+    },
     problem:
       'Borewell drilling contractors relied on three separate forms and paper ledgers for drilling points, casing rates, crew advances, and daily expenses—causing billing errors and lost partial payment records.',
     role: 'End-to-End Developer (Database Schema, Calculation Engine, Frontend & Deployment)',
@@ -126,16 +144,16 @@ export const PROJECTS: ProjectCaseStudy[] = [
     assetFolder: '/assets/projects/jalaganga-borewells-erp/',
     gallerySlots: [
       {
-        label: 'Borewell Points & Calculation View',
-        assetPath: '/assets/projects/jalaganga-borewells-erp/calculator.webp',
-        alt: 'Jalaganga Borewells ERP job calculator and daily expense screen',
-        hint: 'Add live screenshot at public/assets/projects/jalaganga-borewells-erp/calculator.webp',
+        label: 'Live Deployment Capture (Vercel)',
+        assetPath: '/images/projects/borewell-master/live-app-screenshot.png',
+        alt: 'Genuine live application screenshot from jalaganga-borewells-management-p2cv.vercel.app',
+        hint: 'Captured live from Vercel deployment',
       },
       {
-        label: 'Expenses & Customer Ledger',
-        assetPath: '/assets/projects/jalaganga-borewells-erp/ledger.webp',
-        alt: 'Jalaganga Borewells ERP payment ledger and printable invoice view',
-        hint: 'Add live screenshot at public/assets/projects/jalaganga-borewells-erp/ledger.webp',
+        label: 'Borewell Stratum & PostgreSQL Visual',
+        assetPath: '/images/projects/jalaganga-erp.jpg',
+        alt: '3D architectural illustration of borewell drilling strata and turquoise aquifer database storage',
+        hint: '3D conceptual project illustration',
       },
     ],
     githubRepo: 'jalaganga-borewells-management',
@@ -185,6 +203,11 @@ export const PROJECTS: ProjectCaseStudy[] = [
     year: '2026',
     originNote: 'Inspected GitHub Repo · AnilKumarBanoth/stratapulse',
     visualKind: 'stratapulse',
+    visualMedia: {
+      primaryUrl: '/images/projects/stratapulse/stratapulse-3d.jpg',
+      primaryAlt: '3D illustration of 3-node server monitoring cluster displaying live telemetry waveforms for StrataPulse reliability platform',
+      primaryBadge: '3D Infrastructure Illustration',
+    },
     problem:
       'Service reliability teams need unified synthetic HTTP health probing, SEV1–SEV4 incident tracking, RBAC audit trails, and protection against SSRF probing internal cloud metadata endpoints.',
     role: 'Backend, Database Schema & Full-Stack Builder',
@@ -220,13 +243,13 @@ export const PROJECTS: ProjectCaseStudy[] = [
     assetFolder: '/assets/projects/stratapulse/',
     gallerySlots: [
       {
-        label: 'SRE Command Center UI',
-        assetPath: '/assets/projects/stratapulse/command-center.webp',
-        alt: 'StrataPulse SRE command center dashboard',
-        hint: 'Add screenshot at public/assets/projects/stratapulse/command-center.webp',
+        label: '3D Telemetry Cluster Artwork',
+        assetPath: '/images/projects/stratapulse/stratapulse-3d.jpg',
+        alt: 'StrataPulse 3D cluster telemetry artwork',
+        hint: '3D infrastructure illustration paired with Prisma schema',
       },
       {
-        label: 'Incident Timeline & Audit',
+        label: 'Incident Timeline & Audit UI Capture',
         assetPath: '/assets/projects/stratapulse/incident-audit.webp',
         alt: 'StrataPulse incident timeline and audit log screen',
         hint: 'Add screenshot at public/assets/projects/stratapulse/incident-audit.webp',
@@ -278,6 +301,14 @@ export const PROJECTS: ProjectCaseStudy[] = [
     year: '2026',
     originNote: 'Inspected GitHub Repo · AnilKumarBanoth/amrutam-telemedicine-backend',
     visualKind: 'amrutam-backend',
+    visualMedia: {
+      primaryUrl: '/images/projects/amrutam-partitioning-3d.jpg',
+      primaryAlt: '3D studio illustration of four PostgreSQL monthly range partition slabs with an etched clinical symbol and faceted B-tree/GIN index crystal prism',
+      primaryBadge: '3D Partitioning Visual',
+      secondaryUrl: '/images/repos/telemedicine-api.jpg',
+      secondaryAlt: 'Amrutam Telemedicine REST endpoint and slot concurrency specification card',
+      secondaryBadge: 'REST API Spec Card',
+    },
     problem:
       'High-volume consultation and audit log workloads degrade quickly if all historical rows live in unpartitioned tables or lack targeted partial and faceted indexes.',
     role: 'Backend & Database Architecture Builder',
@@ -365,6 +396,14 @@ CREATE INDEX IF NOT EXISTS idx_doctors_languages
     year: '2026',
     originNote: 'Inspected GitHub Repo · AnilKumarBanoth/hrone-attendance-api',
     visualKind: 'hrone-api',
+    visualMedia: {
+      primaryUrl: '/images/projects/hrone-attendance-3d.jpg',
+      primaryAlt: '3D illustration of brushed-steel attendance chronometer ring beside a glowing teal unique-key crystal representing MongoDB compound uniqueness',
+      primaryBadge: '3D Concurrency Visual',
+      secondaryUrl: '/images/repos/python-attendance.jpg',
+      secondaryAlt: 'HROne FastAPI shift engine and UTC normalization summary card',
+      secondaryBadge: 'FastAPI Service Card',
+    },
     problem:
       'Attendance APIs face race conditions on concurrent punch-in requests, timezone/overnight shift bugs, and slow in-memory sorts when computing leaderboards and 7-day moving averages.',
     role: 'Backend & Database Engineer (Python / MongoDB)',
@@ -449,6 +488,11 @@ attendance_logs.{date, emp_code}:
     year: '2026',
     originNote: 'Inspected GitHub Repo · AnilKumarBanoth/hr-management-system',
     visualKind: 'enterprise-hr',
+    visualMedia: {
+      primaryUrl: '/images/projects/employee-management/enterprise-hr-3d.jpg',
+      primaryAlt: '3D architectural directory grid connected with copper relational links to three metallic SQL database cylinders representing Enterprise HR Management',
+      primaryBadge: '3D Enterprise Architecture',
+    },
     problem:
       'Enterprise employee directory applications require consistent server-side schema validation before SQL writes while supporting both quick local development and MySQL/PostgreSQL deployments.',
     role: 'Java Backend & Angular Full-Stack Developer',
@@ -528,6 +572,11 @@ attendance_logs.{date, emp_code}:
     year: '2026',
     originNote: 'Inspected GitHub Repo · AnilKumarBanoth/task-management-app',
     visualKind: 'taskflow-pro',
+    visualMedia: {
+      primaryUrl: '/images/projects/taskflow-pro.jpg',
+      primaryAlt: '3D studio arrangement of tactile task workflow cards paired with translucent status glass plates and a brushed steel security padlock for JWT user isolation',
+      primaryBadge: '3D Workflow & Auth Visual',
+    },
     problem:
       'Multi-user productivity applications require strict per-user data isolation so authenticated users can only query, filter, or mutate their own task records.',
     role: 'Full-Stack Developer',

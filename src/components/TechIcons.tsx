@@ -35,6 +35,20 @@ export function TechIcon({
   name: TechIconKey;
   className?: string;
 }) {
+  return (
+    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#244B3C]/15 bg-gradient-to-b from-[#FFFFFF] to-[#EAEFE9] shadow-[0_4px_10px_-3px_rgba(36,75,60,0.18),inset_0_1px_0_rgba(255,255,255,0.95)]">
+      <TechSvgGlyph name={name} className={className} />
+    </span>
+  );
+}
+
+function TechSvgGlyph({
+  name,
+  className = 'h-4 w-4',
+}: {
+  name: TechIconKey;
+  className?: string;
+}) {
   switch (name) {
     case 'react':
       return (

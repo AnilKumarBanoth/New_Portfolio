@@ -1,11 +1,10 @@
 import { useState } from 'react';
-import { Database, GitBranch } from 'lucide-react';
+import { Camera, Database, GitBranch, Layers3 } from 'lucide-react';
 import { PROJECTS, type ProjectVisualKind } from '../data/projects';
-import { EXISTING_ASSET_PATHS } from '../data/assetManifest';
 
 /**
  * Renders genuine project-specific Database Schema / ERD & Architecture Blueprints
- * built directly from each project's real PostgreSQL/Prisma/MongoDB/JPA schemas—never random nature thumbnails.
+ * built directly from each project's real PostgreSQL/Prisma/MongoDB/JPA schemas.
  */
 function ProjectTechnicalBlueprint({ kind }: { kind: ProjectVisualKind }) {
   if (kind === 'jalaganga-erp') {
@@ -266,8 +265,10 @@ function ProjectTechnicalBlueprint({ kind }: { kind: ProjectVisualKind }) {
 }
 
 /**
- * Displays verified application screenshots from `/assets/projects/<slug>/` when available,
- * or bespoke Database Schema / Technical Architecture Diagrams built from actual repository code.
+ * Unified visual switcher for each project:
+ * - 'visual': Primary 3D project illustration (plus toggle to real Live App Capture / secondary view where available)
+ * - 'diagram': Bespoke Database Schema / SQL Architecture Blueprint
+ * - 'flow': End-to-End Request & Data Pipeline Stages
  */
 export function ProjectVisualPreview({
   kind,
@@ -276,20 +277,48 @@ export function ProjectVisualPreview({
   kind: ProjectVisualKind;
   tall?: boolean;
 }) {
-  const [mode, setMode] = useState<'diagram' | 'flow'>('diagram');
   const project = PROJECTS.find((p) => p.visualKind === kind) ?? PROJECTS[0];
-  const primarySlot = project.gallerySlots[0];
-  const hasRealScreenshot =
-    Boolean(primarySlot) && EXISTING_ASSET_PATHS.has(primarySlot.assetPath);
+  const media = project.visualMedia;
+  const [mode, setMode] = useState<'visual' | 'capture' | 'diagram' | 'flow'>('visual');
+
+  const frameHeight = tall ? 'h-64 sm:h-80' : 'h-56';
 
   return (
     <div className="space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div
-          className="inline-flex items-center rounded-full border border-[#244B3C]/15 bg-[#EFEDE2] p-0.5 text-[0.88rem]"
+          className="inline-flex flex-wrap items-center rounded-full border border-[#244B3C]/15 bg-[#EFEDE2] p-0.5 text-[0.84rem]"
           role="group"
           aria-label="Project visual mode"
         >
+          <button
+            type="button"
+            onClick={() => setMode('visual')}
+            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium transition ${
+              mode === 'visual'
+                ? 'bg-[#244B3C] text-[#F6F4EC]'
+                : 'text-[#54635A] hover:text-[#26332D]'
+            }`}
+          >
+            <Layers3 className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>3D Visual</span>
+          </button>
+
+          {media.secondaryUrl && (
+            <button
+              type="button"
+              onClick={() => setMode('capture')}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium transition ${
+                mode === 'capture'
+                  ? 'bg-[#0B2545] text-[#F6F4EC]'
+                  : 'text-[#54635A] hover:text-[#26332D]'
+              }`}
+            >
+              <Camera className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{media.secondaryBadge ?? 'Capture'}</span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={() => setMode('diagram')}
@@ -300,8 +329,9 @@ export function ProjectVisualPreview({
             }`}
           >
             <Database className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{hasRealScreenshot ? 'App Screenshot' : 'Schema & Diagram'}</span>
+            <span>Schema</span>
           </button>
+
           <button
             type="button"
             onClick={() => setMode('flow')}
@@ -312,43 +342,65 @@ export function ProjectVisualPreview({
             }`}
           >
             <GitBranch className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Data Flow</span>
+            <span>Flow</span>
           </button>
         </div>
 
-        <span className="text-[0.86rem] font-medium text-[#54635A]">
-          {hasRealScreenshot ? 'Verified UI Capture' : 'Architecture Blueprint'}
+        <span className="text-[0.82rem] font-medium text-[#54635A]">
+          {mode === 'capture' && media.secondaryBadge
+            ? media.secondaryBadge
+            : mode === 'visual'
+              ? media.primaryBadge
+              : mode === 'diagram'
+                ? 'Schema Blueprint'
+                : 'Pipeline Flow'}
         </span>
       </div>
 
-      {mode === 'diagram' ? (
-        hasRealScreenshot && primarySlot ? (
-          <figure
-            className={`relative w-full overflow-hidden rounded-2xl border border-[#244B3C]/15 bg-[#EFEDE2] ${
-              tall ? 'h-64 sm:h-80' : 'h-52'
-            }`}
-          >
-            <img
-              src={primarySlot.assetPath}
-              alt={primarySlot.alt}
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover object-center"
-            />
-          </figure>
-        ) : (
-          <div
-            className={`relative w-full overflow-hidden rounded-2xl border border-[#244B3C]/15 bg-[#EFEDE2] ${
-              tall ? 'h-64 sm:h-72' : 'h-52'
-            }`}
-          >
-            <ProjectTechnicalBlueprint kind={kind} />
-          </div>
-        )
+      {mode === 'visual' ? (
+        <figure
+          className={`relative w-full overflow-hidden rounded-2xl border border-[#244B3C]/15 bg-[#EFEDE2] ${frameHeight}`}
+        >
+          <img
+            src={media.primaryUrl}
+            alt={media.primaryAlt}
+            width={1376}
+            height={768}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          />
+          <figcaption className="absolute bottom-2.5 left-2.5 rounded-full border border-[#244B3C]/15 bg-[#FFFEFA]/92 px-3 py-0.5 text-[0.78rem] font-semibold text-[#26332D] shadow-sm backdrop-blur-sm">
+            {media.primaryBadge}
+          </figcaption>
+        </figure>
+      ) : mode === 'capture' && media.secondaryUrl ? (
+        <figure
+          className={`relative w-full overflow-hidden rounded-2xl border border-[#0B2545]/20 bg-[#0B1726] ${frameHeight}`}
+        >
+          <img
+            src={media.secondaryUrl}
+            alt={media.secondaryAlt ?? media.primaryAlt}
+            width={1280}
+            height={760}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+          />
+          <figcaption className="absolute bottom-2.5 left-2.5 rounded-full border border-white/20 bg-[#071E3D]/90 px-3 py-0.5 text-[0.78rem] font-semibold text-cyan-100 shadow-sm backdrop-blur-sm">
+            {media.secondaryBadge}
+          </figcaption>
+        </figure>
+      ) : mode === 'diagram' ? (
+        <div
+          className={`relative w-full overflow-hidden rounded-2xl border border-[#244B3C]/15 bg-[#EFEDE2] ${frameHeight}`}
+        >
+          <ProjectTechnicalBlueprint kind={kind} />
+        </div>
       ) : (
         <div
           className={`flex w-full flex-col justify-between rounded-2xl border border-[#244B3C]/15 bg-[#EFEDE2]/85 p-4 text-[0.92rem] ${
-            tall ? 'min-h-[16rem]' : 'min-h-[13rem]'
+            tall ? 'min-h-[16rem]' : 'min-h-[14rem]'
           }`}
         >
           <div className="grid gap-2.5 sm:grid-cols-2">

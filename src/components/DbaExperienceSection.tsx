@@ -3,7 +3,6 @@ import {
   Activity,
   BookOpen,
   Briefcase,
-  CheckCircle2,
   Database,
   Layers,
   Server,
@@ -13,6 +12,7 @@ import {
 import { EXPERIENCE } from '../data/profile';
 import { SqlLabPanel } from './SqlLabPanel';
 import { DbaShowcase } from './DbaShowcase';
+import { DbaVisualGallery } from './DbaVisualGallery';
 
 interface TroubleshootingCase {
   id: string;
@@ -236,15 +236,24 @@ export function DbaExperienceSection() {
                 What I Did
               </h3>
               <ul className="mt-3 space-y-3 text-[1rem] leading-[1.65] text-[#26332D]">
-                {exp.whatIDid.map((pt) => (
-                  <li key={pt} className="flex items-start gap-2.5">
-                    <CheckCircle2
-                      className="mt-1 h-4 w-4 shrink-0 text-[#244B3C]"
-                      aria-hidden="true"
-                    />
-                    <span>{pt}</span>
-                  </li>
-                ))}
+                {exp.whatIDid.map((pt, idx) => {
+                  const TimelineIcon =
+                    idx === 0
+                      ? Terminal
+                      : idx === 1
+                        ? Database
+                        : idx === 2
+                          ? Layers
+                          : Server;
+                  return (
+                    <li key={pt} className="flex items-start gap-3">
+                      <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#244B3C]/15 bg-[#F6F4EC] text-[#244B3C] shadow-2xs">
+                        <TimelineIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                      </span>
+                      <span>{pt}</span>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
 
@@ -317,6 +326,9 @@ export function DbaExperienceSection() {
             </div>
           </div>
         </div>
+
+        {/* Dedicated 3D Database Architecture Visuals & Interactive Cluster */}
+        <DbaVisualGallery />
 
         {/* Tab A: Working Environment */}
         {activeDeepDive === 'env' && (

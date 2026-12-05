@@ -24,7 +24,11 @@ export function AssetImageFrame({
 }: AssetImageFrameProps) {
   const [missing, setMissing] = useState(false);
 
-  if (missing || !src.startsWith('/assets/') || !EXISTING_ASSET_PATHS.has(src)) {
+  const isRenderableStaticImage =
+    src.startsWith('/images/') ||
+    (src.startsWith('/assets/') && EXISTING_ASSET_PATHS.has(src));
+
+  if (missing || !isRenderableStaticImage) {
     return (
       <div
         className={`relative flex w-full flex-col justify-between overflow-hidden rounded-2xl border border-[#244B3C]/15 bg-[#EFEDE2]/85 p-4 text-left ${className}`}
