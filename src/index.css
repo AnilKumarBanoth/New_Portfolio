@@ -135,6 +135,29 @@
   * {
     scroll-behavior: auto !important;
   }
+
+  .animate-float-gentle {
+    animation: none !important;
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (max-width: 767px) {
+  .animate-float-gentle {
+    animation: none;
+  }
 }
 
 html[data-recruiter="true"] * {

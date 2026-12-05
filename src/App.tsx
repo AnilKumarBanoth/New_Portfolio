@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { StudioProvider, useStudio } from './context/StudioContext';
 import { Navbar } from './components/Navbar';
@@ -14,6 +14,7 @@ import {
 import { ProjectsSection } from './components/ProjectsSection';
 import { DbaExperienceSection } from './components/DbaExperienceSection';
 import { LivingLandscape } from './components/LivingLandscape';
+import { SectionTransition } from './components/animations';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { fetchUserRepos, type GitHubRepoSummary, type TelemetrySource } from './services/githubService';
@@ -56,11 +57,17 @@ function HomePage() {
   return (
     <main id="main-content" tabIndex={-1}>
       <HeroSection />
+      <SectionTransition variant="horizon-wave" />
       <AboutSection />
+      <SectionTransition variant="light-beam" />
       <ProjectsSection repos={repos} source={source} loading={loading} />
+      <SectionTransition variant="horizon-wave" />
       <SkillsSection />
+      <SectionTransition variant="dark-to-light" label="Transitioning to Database Internship Timeline" />
       <DbaExperienceSection />
+      <SectionTransition variant="dark-to-light" label="Academic & Credential Ledger" />
       <EducationSection />
+      <SectionTransition variant="twilight-depth" />
       <ContactSection />
     </main>
   );
@@ -68,6 +75,24 @@ function HomePage() {
 
 function AppShell() {
   const { recruiterMode } = useStudio();
+  const location = useLocation();
+
+  useEffect(() => {
+    if (!location.hash) return;
+    const id = location.hash.slice(1);
+    const jump = () => {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'auto', block: 'start' });
+      }
+    };
+    const rafId = window.requestAnimationFrame(jump);
+    const timer = window.setTimeout(jump, 120);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(timer);
+    };
+  }, [location.pathname, location.hash]);
 
   return (
     <MotionConfig reducedMotion={recruiterMode ? 'always' : 'user'}>

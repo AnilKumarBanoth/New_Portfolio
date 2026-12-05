@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import {
   Award,
   Check,
@@ -27,30 +28,63 @@ import {
 } from '../data/profile';
 import { FIGMA_PROJECTS } from '../data/figmaShowcase';
 import { useStudio } from '../context/StudioContext';
+import {
+  EDITORIAL_EASE,
+  LightSweep,
+  RevealText,
+  SCENE_VIEWPORT,
+  SectionReveal,
+  SHARP_CINEMATIC_EASE,
+  StaggerContainer,
+  StaggerItem,
+  useMotionTier,
+} from './animations';
 
 export function AboutSection() {
   return (
     <section id="about" className="border-b border-[#244B3C]/12 bg-transparent py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="landscape-card rounded-3xl p-6 sm:p-8">
-          <p className="text-[0.9rem] font-bold uppercase tracking-[0.16em] text-[#9E5532]">
+        <SectionReveal scene="horizon-curtain" className="landscape-card rounded-3xl p-6 sm:p-8">
+          <RevealText
+            variant="directional"
+            direction="left"
+            as="p"
+            className="text-[0.9rem] font-bold uppercase tracking-[0.16em] text-[#9E5532]"
+          >
             About
-          </p>
-          <h2 className="mt-2 font-display font-normal text-[#26332D]">
+          </RevealText>
+          <RevealText
+            variant="mask"
+            maskAxis="horizontal"
+            delay={0.08}
+            as="h2"
+            className="mt-2 font-display font-normal text-[#26332D]"
+          >
             Engineering web applications backed by solid SQL &amp; database habits.
-          </h2>
-          <p className="mt-3 text-[1.05rem] leading-[1.7] text-[#26332D]">
+          </RevealText>
+          <RevealText
+            variant="blur"
+            delay={0.16}
+            as="p"
+            className="mt-3 text-[1.05rem] leading-[1.7] text-[#26332D]"
+          >
             I am a Computer Science &amp; Engineering graduate (B.Tech 2026, Lovely Professional
             University) aiming for Software Trainee, Junior Software Engineer, and Database roles.
             During my internship at Vision Waves Technologies (Jun–Aug 2026), I worked across MySQL,
             InnoDB Cluster, ClickHouse, PostgreSQL, backups, and Linux/Kubernetes diagnostics—and I
             apply those data modeling habits directly in my React, Node.js, FastAPI, and Spring Boot
             projects.
-          </p>
-          <p className="mt-4 rounded-2xl border border-[#244B3C]/12 bg-[#EFEDE2]/85 px-4 py-3 text-[0.95rem] leading-[1.6] text-[#3D4E45]">
+          </RevealText>
+          <RevealText
+            variant="directional"
+            direction="up"
+            delay={0.22}
+            as="p"
+            className="mt-4 rounded-2xl border border-[#244B3C]/12 bg-[#EFEDE2]/85 px-4 py-3 text-[0.95rem] leading-[1.6] text-[#3D4E45]"
+          >
             <strong className="text-[#26332D]">Additional Work Note:</strong> {PERSON.partTimeNote}
-          </p>
-        </div>
+          </RevealText>
+        </SectionReveal>
       </div>
     </section>
   );
@@ -64,71 +98,136 @@ const LEVEL_STYLES: Record<SkillLevelTag, string> = {
 
 export function SkillsSection() {
   const [designPreviewOpen, setDesignPreviewOpen] = useState(false);
+  const { reduced, isMobile } = useMotionTier();
 
   return (
-    <section id="skills" className="border-t border-[#244B3C]/12 bg-transparent py-14 sm:py-18">
-      <div className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
+    <section
+      id="skills"
+      className="relative overflow-hidden border-t border-[#244B3C]/12 bg-gradient-to-b from-[#DDE8D9]/45 via-[#EFF5F4]/60 to-[#F6F4EC]/35 py-14 sm:py-18"
+    >
+      {/* Subtle animated blueprint grid overlay */}
+      {!isMobile && (
+        <motion.div
+          aria-hidden="true"
+          initial={reduced ? false : { opacity: 0 }}
+          whileInView={{ opacity: 0.65 }}
+          viewport={SCENE_VIEWPORT}
+          transition={{ duration: 0.9, ease: EDITORIAL_EASE }}
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(#244B3C_0.85px,transparent_0.85px)] [background-size:26px_26px] opacity-30"
+        />
+      )}
+
+      <div className="relative z-10 mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
         <div className="landscape-card rounded-3xl p-6 sm:p-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#244B3C]/10 pb-5">
             <div>
-              <p className="text-[0.9rem] font-bold uppercase tracking-[0.16em] text-[#244B3C]">
+              <RevealText
+                variant="directional"
+                direction="left"
+                as="p"
+                className="text-[0.9rem] font-bold uppercase tracking-[0.16em] text-[#244B3C]"
+              >
                 Technical Skills
-              </p>
-              <h2 className="mt-2 font-display font-normal text-[#26332D]">
+              </RevealText>
+              <RevealText
+                variant="mask"
+                maskAxis="vertical"
+                delay={0.08}
+                as="h2"
+                className="mt-2 font-display font-normal text-[#26332D]"
+              >
                 Languages, Stack &amp; Database Tools
-              </h2>
+              </RevealText>
             </div>
-            <div className="flex flex-wrap items-center gap-4 text-[0.9rem]">
-              <span className="inline-flex items-center gap-1.5 font-semibold text-[#244B3C]">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#244B3C]" /> Used Directly
-              </span>
-              <span className="inline-flex items-center gap-1.5 font-medium text-[#26332D]">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#879F83]" /> Working
-              </span>
-              <span className="inline-flex items-center gap-1.5 font-medium text-[#8F4624]">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#C57C56]" /> Explored
-              </span>
-            </div>
+            <StaggerContainer stagger={0.06} delay={0.12} className="flex flex-wrap items-center gap-4 text-[0.9rem]">
+              <StaggerItem mode="scale">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-[#244B3C]">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#244B3C]" /> Used Directly
+                </span>
+              </StaggerItem>
+              <StaggerItem mode="scale">
+                <span className="inline-flex items-center gap-1.5 font-medium text-[#26332D]">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#879F83]" /> Working
+                </span>
+              </StaggerItem>
+              <StaggerItem mode="scale">
+                <span className="inline-flex items-center gap-1.5 font-medium text-[#8F4624]">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#C57C56]" /> Explored
+                </span>
+              </StaggerItem>
+            </StaggerContainer>
           </div>
 
           {/* 5 Requested Categories: Languages, Frontend, Backend, Databases, Tools */}
           <div className="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {SKILL_GROUPS.map((grp) => (
-              <div
+            {SKILL_GROUPS.map((grp, grpIdx) => (
+              <motion.div
                 key={grp.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#244B3C]/12 bg-[#FFFEFA] p-5 shadow-xs"
+                initial={
+                  reduced
+                    ? false
+                    : {
+                        opacity: 0,
+                        y: isMobile ? 16 : 24,
+                        scale: 0.96,
+                      }
+                }
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={SCENE_VIEWPORT}
+                transition={{
+                  duration: 0.58,
+                  delay: Math.min(grpIdx * 0.08, 0.32),
+                  ease: EDITORIAL_EASE,
+                }}
+                className="flex flex-col justify-between rounded-2xl border border-[#244B3C]/12 bg-[#FFFEFA] p-5 shadow-xs transition duration-250 hover:-translate-y-0.5 hover:border-[#244B3C]/30"
               >
                 <div>
-                  <h3 className="font-serif font-medium text-[#26332D]">{grp.title}</h3>
+                  <RevealText
+                    variant="directional"
+                    direction={grpIdx % 2 === 0 ? 'left' : 'right'}
+                    delay={Math.min(grpIdx * 0.06, 0.24)}
+                    as="h3"
+                    className="font-serif font-medium text-[#26332D]"
+                  >
+                    {grp.title}
+                  </RevealText>
                   <p className="mt-1 text-[0.92rem] leading-[1.55] text-[#4E5E55]">{grp.summary}</p>
-                  <div className="mt-4 space-y-2.5">
+                  <StaggerContainer stagger={0.045} delay={0.1} className="mt-4 space-y-2.5">
                     {grp.items.map((node) => (
-                      <div
-                        key={node.name}
-                        title={node.detail}
-                        className="flex items-center justify-between gap-2 rounded-xl border border-[#244B3C]/10 bg-[#F6F4EC]/75 px-3 py-2"
-                      >
-                        <span className="inline-flex items-center gap-2.5 text-[0.94rem] font-semibold text-[#26332D]">
-                          <TechIcon name={node.icon} className="h-5 w-5 shrink-0" />
-                          <span>{node.name}</span>
-                        </span>
-                        <span
-                          className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[0.8rem] ${
-                            LEVEL_STYLES[node.level]
-                          }`}
+                      <StaggerItem key={node.name} mode="scale">
+                        <div
+                          title={node.detail}
+                          className="group flex items-center justify-between gap-2 rounded-xl border border-[#244B3C]/10 bg-[#F6F4EC]/75 px-3 py-2 transition duration-200 hover:translate-x-1 hover:border-[#244B3C]/35 hover:bg-[#DDE8D9]/45"
                         >
-                          {node.level}
-                        </span>
-                      </div>
+                          <span className="inline-flex items-center gap-2.5 text-[0.94rem] font-semibold text-[#26332D]">
+                            <TechIcon
+                              name={node.icon}
+                              className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:scale-110"
+                            />
+                            <span>{node.name}</span>
+                          </span>
+                          <span
+                            className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[0.8rem] ${
+                              LEVEL_STYLES[node.level]
+                            }`}
+                          >
+                            {node.level}
+                          </span>
+                        </div>
+                      </StaggerItem>
                     ))}
-                  </div>
+                  </StaggerContainer>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
 
           {/* Compact "Design skills" supporting strip (Figma & UI/UX) */}
-          <div className="mt-6 rounded-2xl border border-[#244B3C]/15 bg-[#EFEDE2]/90 p-5">
+          <SectionReveal
+            scene="scale-depth"
+            delay={0.12}
+            className="mt-6 rounded-2xl border border-[#244B3C]/15 bg-[#EFEDE2]/90 p-5"
+          >
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-start gap-3">
                 <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F5E7DF] text-[#9E5532]">
@@ -192,7 +291,7 @@ export function SkillsSection() {
                 ))}
               </div>
             )}
-          </div>
+          </SectionReveal>
         </div>
       </div>
     </section>
@@ -200,27 +299,56 @@ export function SkillsSection() {
 }
 
 export function EducationSection() {
+  const { reduced, isMobile } = useMotionTier();
+
   return (
     <section
       id="education"
-      className="border-t border-[#244B3C]/12 bg-transparent py-14 sm:py-18"
+      className="overflow-x-clip border-t border-[#244B3C]/12 bg-transparent py-14 sm:py-18"
     >
       <div className="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
-        <div className="landscape-card rounded-3xl p-6 sm:p-8">
-          <p className="text-[0.9rem] font-bold uppercase tracking-[0.16em] text-[#244B3C]">
+        <SectionReveal scene="editorial-page" className="landscape-card rounded-3xl p-6 sm:p-8">
+          <RevealText
+            variant="directional"
+            direction="left"
+            as="p"
+            className="text-[0.9rem] font-bold uppercase tracking-[0.16em] text-[#244B3C]"
+          >
             Education &amp; Certificates
-          </p>
-          <h2 className="mt-2 font-display font-normal text-[#26332D]">
+          </RevealText>
+          <RevealText
+            variant="mask"
+            maskAxis="vertical"
+            delay={0.08}
+            as="h2"
+            className="mt-2 font-display font-normal text-[#26332D]"
+          >
             Academic Degree &amp; Verified Coursework
-          </h2>
+          </RevealText>
 
           <div className="mt-6 grid gap-4 md:grid-cols-2">
-            {EDUCATION.map((edu) => (
-              <div
+            {EDUCATION.map((edu, idx) => (
+              <motion.div
                 key={edu.degree + edu.institution}
-                className="flex items-start gap-4 rounded-2xl border border-[#244B3C]/12 bg-[#FFFEFA] p-5"
+                initial={
+                  reduced
+                    ? false
+                    : {
+                        opacity: 0,
+                        clipPath: 'inset(0% 0% 100% 0% round 16px)',
+                        y: isMobile ? 12 : 20,
+                      }
+                }
+                whileInView={{
+                  opacity: 1,
+                  clipPath: 'inset(0% 0% 0% 0% round 16px)',
+                  y: 0,
+                }}
+                viewport={SCENE_VIEWPORT}
+                transition={{ duration: 0.65, delay: idx * 0.1, ease: SHARP_CINEMATIC_EASE }}
+                className="group flex items-start gap-4 rounded-2xl border border-[#244B3C]/12 bg-[#FFFEFA] p-5 transition hover:border-[#244B3C]/30"
               >
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#DDE8D9] text-[#244B3C]">
+                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#DDE8D9] text-[#244B3C] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3">
                   <GraduationCap className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
@@ -234,52 +362,76 @@ export function EducationSection() {
                     {edu.institution} · {edu.location}
                   </p>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
 
+          {/* Certificates settle cleanly like documents placed onto a desk */}
           <div className="mt-6 grid gap-4 md:grid-cols-3">
-            {CERTIFICATIONS.map((cert) => (
-              <div
-                key={cert.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#244B3C]/12 bg-[#FFFEFA] p-5"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-[0.88rem] font-bold uppercase tracking-wider text-[#244B3C]">
-                      <Award className="h-4 w-4 text-[#C57C56]" aria-hidden="true" />
-                      <span>{cert.issuer}</span>
-                    </span>
-                    <span className="text-[0.85rem] font-medium text-[#4E5E55]">
-                      {cert.dateOrScope}
-                    </span>
+            {CERTIFICATIONS.map((cert, idx) => {
+              const initialTilt = isMobile ? 0 : idx === 0 ? -1.4 : idx === 2 ? 1.4 : 0.6;
+              return (
+                <motion.div
+                  key={cert.id}
+                  initial={
+                    reduced
+                      ? false
+                      : {
+                          opacity: 0,
+                          y: isMobile ? 16 : 28,
+                          rotate: initialTilt,
+                          scale: 0.96,
+                        }
+                  }
+                  whileInView={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
+                  viewport={SCENE_VIEWPORT}
+                  transition={{
+                    duration: 0.64,
+                    delay: 0.1 + idx * 0.1,
+                    ease: EDITORIAL_EASE,
+                  }}
+                  className="group flex flex-col justify-between rounded-2xl border border-[#244B3C]/12 bg-[#FFFEFA] p-5 transition duration-250 hover:-translate-y-1 hover:border-[#244B3C]/35 hover:shadow-md"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-[0.88rem] font-bold uppercase tracking-wider text-[#244B3C]">
+                        <Award
+                          className="h-4 w-4 text-[#C57C56] transition-transform duration-300 group-hover:scale-110"
+                          aria-hidden="true"
+                        />
+                        <span>{cert.issuer}</span>
+                      </span>
+                      <span className="text-[0.85rem] font-medium text-[#4E5E55]">
+                        {cert.dateOrScope}
+                      </span>
+                    </div>
+                    <h3 className="mt-2.5 font-bold text-[#26332D]">{cert.title}</h3>
+                    <p className="mt-1.5 text-[0.94rem] leading-[1.6] text-[#3D4E45]">{cert.note}</p>
                   </div>
-                  <h3 className="mt-2.5 font-bold text-[#26332D]">{cert.title}</h3>
-                  <p className="mt-1.5 text-[0.94rem] leading-[1.6] text-[#3D4E45]">{cert.note}</p>
-                </div>
 
-                <div className="mt-4 border-t border-[#244B3C]/10 pt-3 text-[0.88rem] font-medium">
-                  {cert.verifyUrl ? (
-                    <a
-                      href={cert.verifyUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[#244B3C] hover:underline"
-                    >
-                      Verify Credential ↗
-                    </a>
-                  ) : (
-                    <span className="text-[#4E5E55]">
-                      {cert.isPendingVerification
-                        ? 'Verification link tracked in docs/MISSING.md'
-                        : 'Verified on CV'}
-                    </span>
-                  )}
-                </div>
-              </div>
-            ))}
+                  <div className="mt-4 border-t border-[#244B3C]/10 pt-3 text-[0.88rem] font-medium">
+                    {cert.verifyUrl ? (
+                      <a
+                        href={cert.verifyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#244B3C] hover:underline"
+                      >
+                        Verify Credential ↗
+                      </a>
+                    ) : (
+                      <span className="text-[#4E5E55]">
+                        {cert.isPendingVerification
+                          ? 'Verification link tracked in docs/MISSING.md'
+                          : 'Verified on CV'}
+                      </span>
+                    )}
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
-        </div>
+        </SectionReveal>
       </div>
     </section>
   );
@@ -290,6 +442,20 @@ export function ContactSection() {
   const [copied, setCopied] = useState(false);
   const [subject, setSubject] = useState('Opportunity — Software Trainee / Junior SWE / Database Role');
   const [message, setMessage] = useState('');
+
+  const contactRef = useRef<HTMLElement>(null);
+  const { reduced, isMobile } = useMotionTier();
+
+  const { scrollYProgress } = useScroll({
+    target: contactRef,
+    offset: ['start end', 'end end'],
+  });
+  const twilightOverlayOpacity = useTransform(scrollYProgress, [0, 0.75], [0.05, 0.58]);
+  const horizonGlowX = useTransform(
+    scrollYProgress,
+    [0, 1],
+    reduced || isMobile ? ['0%', '0%'] : ['-18%', '18%'],
+  );
 
   const copyEmail = async () => {
     try {
@@ -309,126 +475,177 @@ export function ContactSection() {
 
   return (
     <section
+      ref={contactRef}
       id="contact"
       className="relative overflow-hidden border-t border-white/15 bg-transparent py-16 sm:py-20"
     >
+      {/* Smooth evening/twilight background transition + soft drifting horizon light */}
+      <motion.div
+        aria-hidden="true"
+        style={{ opacity: reduced ? 0.3 : twilightOverlayOpacity }}
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#162C3D]/55 via-[#102436]/80 to-[#0B1D2E]/92"
+      />
+      {!reduced && (
+        <motion.div
+          aria-hidden="true"
+          style={{ x: horizonGlowX }}
+          className="pointer-events-none absolute -top-20 left-1/4 h-72 w-1/2 rounded-full bg-gradient-to-r from-transparent via-[#EBC89B]/22 to-transparent blur-3xl"
+        />
+      )}
+
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="landscape-card max-w-2xl rounded-3xl p-6 sm:p-8">
-          <p className="text-[0.9rem] font-bold uppercase tracking-[0.16em] text-[#9E5532]">
+        <SectionReveal scene="scale-depth" className="landscape-card max-w-2xl rounded-3xl p-6 sm:p-8">
+          <RevealText
+            variant="directional"
+            direction="left"
+            as="p"
+            className="text-[0.9rem] font-bold uppercase tracking-[0.16em] text-[#9E5532]"
+          >
             Contact
-          </p>
-          <h2 className="mt-2 font-display font-normal text-[#26332D]">
-            Let&apos;s build something meaningful.
-          </h2>
-          <p className="mt-3 text-[1.05rem] leading-[1.7] text-[#3D4E45]">
+          </RevealText>
+          <RevealText
+            variant="mask"
+            maskAxis="diagonal"
+            delay={0.08}
+            as="h2"
+            className="mt-2 font-display font-normal text-[#26332D]"
+          >
+            <LightSweep tone="gold" delay={0.3}>
+              Let&apos;s build something meaningful.
+            </LightSweep>
+          </RevealText>
+          <RevealText
+            variant="blur"
+            delay={0.16}
+            as="p"
+            className="mt-3 text-[1.05rem] leading-[1.7] text-[#3D4E45]"
+          >
             Open to Software Trainee, Junior Software Engineer, Full-Stack, and SQL/Database roles
             (B.Tech 2026 fresher, India &amp; remote friendly).
-          </p>
-        </div>
+          </RevealText>
+        </SectionReveal>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-12">
-          <div className="landscape-card space-y-4 rounded-3xl p-6 lg:col-span-5">
-            <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#244B3C]/12 bg-[#F6F4EC] p-4">
-              <div className="min-w-0">
-                <div className="text-[0.85rem] font-bold uppercase tracking-wider text-[#4E5E55]">
-                  Email
+          <StaggerContainer
+            stagger={0.08}
+            delay={0.1}
+            className="landscape-card space-y-4 rounded-3xl p-6 lg:col-span-5"
+          >
+            <StaggerItem mode="left">
+              <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#244B3C]/12 bg-[#F6F4EC] p-4">
+                <div className="min-w-0">
+                  <div className="text-[0.85rem] font-bold uppercase tracking-wider text-[#4E5E55]">
+                    Email
+                  </div>
+                  <a
+                    href={`mailto:${PERSON.email}`}
+                    className="mt-0.5 block truncate text-[1rem] font-bold text-[#26332D] hover:text-[#244B3C]"
+                  >
+                    {PERSON.email}
+                  </a>
                 </div>
-                <a
-                  href={`mailto:${PERSON.email}`}
-                  className="mt-0.5 block truncate text-[1rem] font-bold text-[#26332D] hover:text-[#244B3C]"
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  className="inline-flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-full border border-[#244B3C]/20 bg-[#FFFEFA] px-3.5 py-1.5 text-[0.88rem] font-semibold text-[#26332D] transition hover:-translate-y-0.5 hover:border-[#244B3C]"
                 >
-                  {PERSON.email}
+                  {copied ? (
+                    <Check className="h-4 w-4 text-[#244B3C]" aria-hidden="true" />
+                  ) : (
+                    <Copy className="h-4 w-4 text-[#C57C56]" aria-hidden="true" />
+                  )}
+                  <span>{copied ? 'Copied' : 'Copy'}</span>
+                </button>
+              </div>
+            </StaggerItem>
+
+            <StaggerItem mode="left">
+              <div className="flex items-center gap-3 rounded-2xl border border-[#244B3C]/12 bg-[#F6F4EC] p-4">
+                <Phone className="h-5 w-5 text-[#244B3C]" aria-hidden="true" />
+                <div>
+                  <div className="text-[0.85rem] font-bold uppercase tracking-wider text-[#4E5E55]">
+                    Phone
+                  </div>
+                  <a href="tel:+919014665940" className="text-[1rem] font-bold text-[#26332D]">
+                    {PERSON.phone}
+                  </a>
+                </div>
+              </div>
+            </StaggerItem>
+
+            <StaggerItem mode="left">
+              <div className="flex items-center gap-3 rounded-2xl border border-[#244B3C]/12 bg-[#F6F4EC] p-4">
+                <MapPin className="h-5 w-5 text-[#C57C56]" aria-hidden="true" />
+                <div>
+                  <div className="text-[0.85rem] font-bold uppercase tracking-wider text-[#4E5E55]">
+                    Location
+                  </div>
+                  <div className="text-[1rem] font-bold text-[#26332D]">
+                    {PERSON.location} · {PERSON.remoteNote}
+                  </div>
+                </div>
+              </div>
+            </StaggerItem>
+
+            <StaggerItem mode="up">
+              <div className="grid grid-cols-3 gap-2.5 pt-1">
+                <a
+                  href={PERSON.links.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#244B3C]/15 bg-[#FFFEFA] py-2.5 text-[0.9rem] font-semibold text-[#26332D] transition duration-200 hover:-translate-y-0.5 hover:border-[#244B3C] hover:bg-[#DDE8D9]/55"
+                >
+                  <LinkedInIcon className="h-4 w-4 text-[#244B3C] transition-transform group-hover:scale-110" />
+                  <span>LinkedIn</span>
+                </a>
+                <a
+                  href={PERSON.links.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#244B3C]/15 bg-[#FFFEFA] py-2.5 text-[0.9rem] font-semibold text-[#26332D] transition duration-200 hover:-translate-y-0.5 hover:border-[#244B3C] hover:bg-[#DDE8D9]/55"
+                >
+                  <GitHubIcon className="h-4 w-4 text-[#244B3C] transition-transform group-hover:scale-110" />
+                  <span>GitHub</span>
+                </a>
+                <a
+                  href={PERSON.links.x}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#244B3C]/15 bg-[#FFFEFA] py-2.5 text-[0.9rem] font-semibold text-[#26332D] transition duration-200 hover:-translate-y-0.5 hover:border-[#244B3C] hover:bg-[#DDE8D9]/55"
+                >
+                  <span className="font-bold">X</span>
+                  <span>Profile</span>
                 </a>
               </div>
-              <button
-                type="button"
-                onClick={copyEmail}
-                className="inline-flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-full border border-[#244B3C]/20 bg-[#FFFEFA] px-3.5 py-1.5 text-[0.88rem] font-semibold text-[#26332D] transition hover:border-[#244B3C]"
-              >
-                {copied ? (
-                  <Check className="h-4 w-4 text-[#244B3C]" aria-hidden="true" />
-                ) : (
-                  <Copy className="h-4 w-4 text-[#C57C56]" aria-hidden="true" />
-                )}
-                <span>{copied ? 'Copied' : 'Copy'}</span>
-              </button>
-            </div>
+            </StaggerItem>
 
-            <div className="flex items-center gap-3 rounded-2xl border border-[#244B3C]/12 bg-[#F6F4EC] p-4">
-              <Phone className="h-5 w-5 text-[#244B3C]" aria-hidden="true" />
-              <div>
-                <div className="text-[0.85rem] font-bold uppercase tracking-wider text-[#4E5E55]">
-                  Phone
-                </div>
-                <a href="tel:+919014665940" className="text-[1rem] font-bold text-[#26332D]">
-                  {PERSON.phone}
+            <StaggerItem mode="up">
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                <a
+                  href={PERSON.links.cvPdf}
+                  download="Banoth_Anil_Kumar_CV.pdf"
+                  className="flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#244B3C] px-4 py-3 text-[0.92rem] font-semibold text-[#F6F4EC] transition duration-200 hover:-translate-y-0.5 hover:bg-[#1B3B2F]"
+                >
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                  <span>Download Resume</span>
                 </a>
+                <button
+                  type="button"
+                  onClick={openRecruiterBrief}
+                  className="flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#244B3C]/20 bg-[#FFFEFA] px-4 py-3 text-[0.92rem] font-semibold text-[#26332D] transition duration-200 hover:-translate-y-0.5 hover:border-[#244B3C]"
+                >
+                  <Share2 className="h-4 w-4 text-[#C57C56]" aria-hidden="true" />
+                  <span>Share Brief</span>
+                </button>
               </div>
-            </div>
+            </StaggerItem>
+          </StaggerContainer>
 
-            <div className="flex items-center gap-3 rounded-2xl border border-[#244B3C]/12 bg-[#F6F4EC] p-4">
-              <MapPin className="h-5 w-5 text-[#C57C56]" aria-hidden="true" />
-              <div>
-                <div className="text-[0.85rem] font-bold uppercase tracking-wider text-[#4E5E55]">
-                  Location
-                </div>
-                <div className="text-[1rem] font-bold text-[#26332D]">
-                  {PERSON.location} · {PERSON.remoteNote}
-                </div>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-3 gap-2.5 pt-1">
-              <a
-                href={PERSON.links.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#244B3C]/15 bg-[#FFFEFA] py-2.5 text-[0.9rem] font-semibold text-[#26332D] transition hover:border-[#244B3C]"
-              >
-                <LinkedInIcon className="h-4 w-4 text-[#244B3C]" />
-                <span>LinkedIn</span>
-              </a>
-              <a
-                href={PERSON.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#244B3C]/15 bg-[#FFFEFA] py-2.5 text-[0.9rem] font-semibold text-[#26332D] transition hover:border-[#244B3C]"
-              >
-                <GitHubIcon className="h-4 w-4 text-[#244B3C]" />
-                <span>GitHub</span>
-              </a>
-              <a
-                href={PERSON.links.x}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#244B3C]/15 bg-[#FFFEFA] py-2.5 text-[0.9rem] font-semibold text-[#26332D] transition hover:border-[#244B3C]"
-              >
-                <span className="font-bold">X</span>
-                <span>Profile</span>
-              </a>
-            </div>
-
-            <div className="grid gap-2.5 sm:grid-cols-2">
-              <a
-                href={PERSON.links.cvPdf}
-                download="Banoth_Anil_Kumar_CV.pdf"
-                className="flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#244B3C] px-4 py-3 text-[0.92rem] font-semibold text-[#F6F4EC] transition hover:bg-[#1B3B2F]"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                <span>Download Resume</span>
-              </a>
-              <button
-                type="button"
-                onClick={openRecruiterBrief}
-                className="flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#244B3C]/20 bg-[#FFFEFA] px-4 py-3 text-[0.92rem] font-semibold text-[#26332D] transition hover:border-[#244B3C]"
-              >
-                <Share2 className="h-4 w-4 text-[#C57C56]" aria-hidden="true" />
-                <span>Share Brief</span>
-              </button>
-            </div>
-          </div>
-
-          <div className="landscape-card rounded-3xl p-6 lg:col-span-7">
+          <SectionReveal
+            scene="diagonal-wipe"
+            delay={0.14}
+            className="landscape-card rounded-3xl p-6 lg:col-span-7"
+          >
             <div className="flex items-center gap-2 text-[0.95rem] font-bold uppercase tracking-wider text-[#244B3C]">
               <Mail className="h-4 w-4 text-[#C57C56]" aria-hidden="true" />
               <span>Compose Email Draft</span>
@@ -466,7 +683,7 @@ export function ContactSection() {
               <div className="flex flex-wrap items-center gap-3">
                 <a
                   href={mailtoHref}
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#244B3C] px-6 py-2.5 text-[0.95rem] font-semibold text-[#F6F4EC] transition hover:bg-[#1B3B2F]"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#244B3C] px-6 py-2.5 text-[0.95rem] font-semibold text-[#F6F4EC] transition duration-200 hover:-translate-y-0.5 hover:bg-[#1B3B2F]"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
                   <span>Open Email Draft</span>
@@ -479,7 +696,7 @@ export function ContactSection() {
                 </a>
               </div>
             </div>
-          </div>
+          </SectionReveal>
         </div>
       </div>
     </section>

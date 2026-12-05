@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import {
   Activity,
   BookOpen,
@@ -13,6 +14,16 @@ import {
 import { EXPERIENCE } from '../data/profile';
 import { SqlLabPanel } from './SqlLabPanel';
 import { DbaShowcase } from './DbaShowcase';
+import {
+  EDITORIAL_EASE,
+  LightSweep,
+  RevealText,
+  SCENE_VIEWPORT,
+  SectionReveal,
+  StaggerContainer,
+  StaggerItem,
+  useMotionTier,
+} from './animations';
 
 interface TroubleshootingCase {
   id: string;
@@ -205,122 +216,247 @@ export function DbaExperienceSection() {
   const [activeDeepDive, setActiveDeepDive] = useState<'env' | 'cases' | 'lessons' | 'lab'>('cases');
   const [labTab, setLabTab] = useState<'sql-lab' | 'benchmark'>('sql-lab');
 
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const { reduced } = useMotionTier();
+
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 80%', 'end 65%'],
+  });
+  const spineScaleY = useTransform(scrollYProgress, [0, 0.9], [0.08, 1]);
+
   const activeCase =
     TROUBLESHOOTING_CASES.find((c) => c.id === selectedCaseId) ?? TROUBLESHOOTING_CASES[0];
 
   return (
-    <section id="experience" className="border-t border-[#244B3C]/12 bg-transparent py-14 sm:py-18">
-      <div className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
-        {/* Primary Experience Card: Software Trainee (Database), Jun to Aug 2026 */}
-        <div className="landscape-card rounded-3xl p-6 sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#244B3C]/25 bg-[#DDE8D9] px-4 py-1.5 text-[0.9rem] font-bold text-[#244B3C]">
-              <Briefcase className="h-4 w-4" aria-hidden="true" />
-              <span>Experience · {exp.company}</span>
-            </span>
-            <span className="rounded-full border border-[#C57C56]/40 bg-[#F5E7DF] px-4 py-1.5 text-[0.9rem] font-semibold text-[#8F4624]">
-              {exp.environments.join(' · ')}
-            </span>
+    <section
+      id="experience"
+      className="relative overflow-hidden border-t border-[#244B3C]/25 bg-gradient-to-b from-[#132920]/94 via-[#173428]/95 to-[#1D3B2F]/92 py-16 sm:py-20"
+    >
+      {/* Subtle dark atmospheric highlight accents */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-[#A8C5C7]/10 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-10 right-10 h-64 w-64 rounded-full bg-[#C57C56]/10 blur-3xl"
+      />
+
+      <div className="relative z-10 mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
+        {/* Scene Header */}
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <RevealText
+              variant="directional"
+              direction="left"
+              as="p"
+              className="text-[0.9rem] font-bold uppercase tracking-[0.18em] text-[#A8C5C7]"
+            >
+              Experience Chapter
+            </RevealText>
+            <RevealText
+              variant="roll"
+              delay={0.06}
+              as="h2"
+              className="mt-2 font-display font-normal text-[#F6F4EC]"
+            >
+              <LightSweep tone="cyan" delay={0.25}>
+                Hands-On Database &amp; Operations Timeline
+              </LightSweep>
+            </RevealText>
           </div>
+          <RevealText
+            variant="directional"
+            direction="right"
+            delay={0.12}
+            as="p"
+            className="max-w-md text-[0.96rem] leading-[1.6] text-[#DDE8D9]"
+          >
+            Primary career highlight: five-environment MySQL, InnoDB Cluster, backup validation, and
+            Linux/Kubernetes troubleshooting.
+          </RevealText>
+        </div>
 
-          <h2 className="mt-4 font-display font-normal text-[#26332D]">
-            Software Trainee (Database), {exp.period}
-          </h2>
-          <p className="mt-3 max-w-3xl text-[1.05rem] leading-[1.7] text-[#3D4E45]">
-            {exp.summary}
-          </p>
+        {/* Animated Vertical Timeline */}
+        <div ref={timelineRef} className="relative pl-6 sm:pl-10">
+          {/* Static background rail */}
+          <div
+            aria-hidden="true"
+            className="absolute bottom-4 left-2 top-3 w-[3px] rounded-full bg-white/15 sm:left-3.5"
+          />
 
-          <div className="mt-6 grid gap-6 lg:grid-cols-12">
-            <div className="rounded-2xl border border-[#244B3C]/12 bg-[#FFFEFA] p-5 lg:col-span-7">
-              <h3 className="text-[1rem] font-bold uppercase tracking-wider text-[#244B3C]">
-                What I Did
-              </h3>
-              <ul className="mt-3 space-y-3 text-[1rem] leading-[1.65] text-[#26332D]">
-                {exp.whatIDid.map((pt) => (
-                  <li key={pt} className="flex items-start gap-2.5">
-                    <CheckCircle2
-                      className="mt-1 h-4 w-4 shrink-0 text-[#244B3C]"
-                      aria-hidden="true"
-                    />
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
+          {/* Scroll-driven drawing emerald/cyan rail */}
+          <motion.div
+            aria-hidden="true"
+            style={{
+              scaleY: reduced ? 1 : spineScaleY,
+              originY: 0,
+            }}
+            className="absolute bottom-4 left-2 top-3 w-[3px] rounded-full bg-gradient-to-b from-[#A8C5C7] via-[#879F83] to-[#C57C56] sm:left-3.5"
+          />
+
+          {/* Internship Milestone Marker */}
+          <motion.div
+            aria-hidden="true"
+            initial={reduced ? false : { scale: 0.4, opacity: 0 }}
+            whileInView={{ scale: 1, opacity: 1 }}
+            viewport={SCENE_VIEWPORT}
+            transition={{ duration: 0.5, ease: EDITORIAL_EASE }}
+            className="absolute -left-[2px] top-6 flex h-5 w-5 items-center justify-center rounded-full border-2 border-[#A8C5C7] bg-[#132920] shadow-[0_0_16px_rgba(168,197,199,0.55)] sm:left-[5px]"
+          >
+            <span className="h-2 w-2 rounded-full bg-[#DDE8D9]" />
+          </motion.div>
+
+          {/* Primary Experience Card: Software Trainee (Database), Jun to Aug 2026 */}
+          <SectionReveal scene="scale-depth" className="landscape-card rounded-3xl p-6 sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <RevealText
+                variant="directional"
+                direction="left"
+                className="inline-flex items-center gap-2 rounded-full border border-[#244B3C]/25 bg-[#DDE8D9] px-4 py-1.5 text-[0.9rem] font-bold text-[#244B3C]"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Briefcase className="h-4 w-4" aria-hidden="true" />
+                  <span>Experience · {exp.company}</span>
+                </span>
+              </RevealText>
+              <RevealText
+                variant="directional"
+                direction="right"
+                delay={0.08}
+                className="rounded-full border border-[#C57C56]/40 bg-[#F5E7DF] px-4 py-1.5 text-[0.9rem] font-semibold text-[#8F4624]"
+              >
+                {exp.environments.join(' · ')}
+              </RevealText>
             </div>
 
-            <div className="space-y-4 lg:col-span-5">
-              <div className="rounded-2xl border border-[#244B3C]/20 bg-[#DDE8D9]/60 p-5">
-                <h3 className="text-[1rem] font-bold uppercase tracking-wider text-[#244B3C]">
-                  Verified Operational Outcomes
-                </h3>
-                <ul className="mt-3 space-y-2.5 text-[0.98rem] leading-[1.6] text-[#26332D]">
-                  {exp.measuredOutcomes.map((out) => (
-                    <li key={out} className="flex items-start gap-2.5">
-                      <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#244B3C]" />
-                      <span>{out}</span>
-                    </li>
+            <RevealText
+              variant="roll"
+              delay={0.1}
+              as="h3"
+              className="mt-4 font-display text-[clamp(1.6rem,2vw+0.7rem,2.35rem)] font-normal text-[#26332D]"
+            >
+              Software Trainee (Database), {exp.period}
+            </RevealText>
+            <RevealText
+              variant="blur"
+              delay={0.16}
+              as="p"
+              className="mt-3 max-w-3xl text-[1.05rem] leading-[1.7] text-[#3D4E45]"
+            >
+              {exp.summary}
+            </RevealText>
+
+            <div className="mt-6 grid gap-6 lg:grid-cols-12">
+              <div className="rounded-2xl border border-[#244B3C]/12 bg-[#FFFEFA] p-5 lg:col-span-7">
+                <h4 className="text-[1rem] font-bold uppercase tracking-wider text-[#244B3C]">
+                  What I Did
+                </h4>
+                <StaggerContainer
+                  stagger={0.08}
+                  delay={0.14}
+                  className="mt-3 space-y-3 text-[1rem] leading-[1.65] text-[#26332D]"
+                >
+                  {exp.whatIDid.map((pt) => (
+                    <StaggerItem key={pt} mode="left">
+                      <div className="flex items-start gap-2.5">
+                        <CheckCircle2
+                          className="mt-1 h-4 w-4 shrink-0 text-[#244B3C]"
+                          aria-hidden="true"
+                        />
+                        <span>{pt}</span>
+                      </div>
+                    </StaggerItem>
                   ))}
-                </ul>
+                </StaggerContainer>
               </div>
 
-              <div className="rounded-2xl border border-[#244B3C]/12 bg-[#EFEDE2]/80 p-5">
-                <h3 className="text-[0.95rem] font-bold uppercase tracking-wider text-[#4E5E55]">
-                  Technologies &amp; Tools
-                </h3>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {exp.tools.map((tool) => (
-                    <span
-                      key={tool}
-                      className="rounded-full border border-[#244B3C]/15 bg-[#FFFEFA] px-3 py-1 text-[0.88rem] font-medium text-[#26332D]"
-                    >
-                      {tool}
-                    </span>
-                  ))}
+              <div className="space-y-4 lg:col-span-5">
+                <div className="rounded-2xl border border-[#244B3C]/20 bg-[#DDE8D9]/60 p-5">
+                  <h4 className="text-[1rem] font-bold uppercase tracking-wider text-[#244B3C]">
+                    Verified Operational Outcomes
+                  </h4>
+                  <StaggerContainer
+                    stagger={0.08}
+                    delay={0.18}
+                    className="mt-3 space-y-2.5 text-[0.98rem] leading-[1.6] text-[#26332D]"
+                  >
+                    {exp.measuredOutcomes.map((out) => (
+                      <StaggerItem key={out} mode="up">
+                        <div className="flex items-start gap-2.5">
+                          <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#244B3C]" />
+                          <span>{out}</span>
+                        </div>
+                      </StaggerItem>
+                    ))}
+                  </StaggerContainer>
+                </div>
+
+                <div className="rounded-2xl border border-[#244B3C]/12 bg-[#EFEDE2]/80 p-5">
+                  <h4 className="text-[0.95rem] font-bold uppercase tracking-wider text-[#4E5E55]">
+                    Technologies &amp; Tools
+                  </h4>
+                  <StaggerContainer stagger={0.04} delay={0.22} className="mt-3 flex flex-wrap gap-2">
+                    {exp.tools.map((tool) => (
+                      <StaggerItem key={tool} mode="scale">
+                        <span className="inline-block rounded-full border border-[#244B3C]/15 bg-[#FFFEFA] px-3 py-1 text-[0.88rem] font-medium text-[#26332D] transition duration-200 hover:-translate-y-0.5 hover:border-[#244B3C]">
+                          {tool}
+                        </span>
+                      </StaggerItem>
+                    ))}
+                  </StaggerContainer>
                 </div>
               </div>
             </div>
-          </div>
 
-          {/* Deep-Dive Tabs inside Experience */}
-          <div className="mt-7 border-t border-[#244B3C]/12 pt-6">
-            <div
-              className="flex flex-wrap gap-2"
-              role="tablist"
-              aria-label="Database internship details"
-            >
-              {[
-                { id: 'cases' as const, label: 'Troubleshooting Case Studies', icon: Wrench },
-                { id: 'env' as const, label: 'Working Environment & Stack', icon: Server },
-                { id: 'lessons' as const, label: 'Beyond SQL: What I Learned', icon: BookOpen },
-                { id: 'lab' as const, label: 'Interactive SQL Lab & Benchmark', icon: Database },
-              ].map((tab) => {
-                const Icon = tab.icon;
-                const active = activeDeepDive === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setActiveDeepDive(tab.id)}
-                    className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 py-2 text-[0.92rem] font-semibold transition ${
-                      active
-                        ? 'border-[#244B3C] bg-[#244B3C] text-[#F6F4EC]'
-                        : 'border-[#244B3C]/20 bg-[#FFFEFA] text-[#26332D] hover:border-[#244B3C]'
-                    }`}
-                  >
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                    <span>{tab.label}</span>
-                  </button>
-                );
-              })}
+            {/* Deep-Dive Tabs inside Experience */}
+            <div className="mt-7 border-t border-[#244B3C]/12 pt-6">
+              <div
+                className="flex flex-wrap gap-2"
+                role="tablist"
+                aria-label="Database internship details"
+              >
+                {[
+                  { id: 'cases' as const, label: 'Troubleshooting Case Studies', icon: Wrench },
+                  { id: 'env' as const, label: 'Working Environment & Stack', icon: Server },
+                  { id: 'lessons' as const, label: 'Beyond SQL: What I Learned', icon: BookOpen },
+                  { id: 'lab' as const, label: 'Interactive SQL Lab & Benchmark', icon: Database },
+                ].map((tab) => {
+                  const Icon = tab.icon;
+                  const active = activeDeepDive === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setActiveDeepDive(tab.id)}
+                      className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 py-2 text-[0.92rem] font-semibold transition duration-200 hover:-translate-y-0.5 ${
+                        active
+                          ? 'border-[#244B3C] bg-[#244B3C] text-[#F6F4EC] shadow-sm'
+                          : 'border-[#244B3C]/20 bg-[#FFFEFA] text-[#26332D] hover:border-[#244B3C]'
+                      }`}
+                    >
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                      <span>{tab.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          </SectionReveal>
         </div>
 
         {/* Tab A: Working Environment */}
         {activeDeepDive === 'env' && (
-          <div className="landscape-card rounded-3xl p-6 sm:p-8">
+          <motion.div
+            key="env-tab"
+            initial={reduced ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
+            className="landscape-card rounded-3xl p-6 sm:p-8"
+          >
             <h3 className="font-serif font-medium text-[#26332D]">
               Working Environment Across 5 Lifecycle Tiers
             </h3>
@@ -351,12 +487,18 @@ export function DbaExperienceSection() {
                 </div>
               ))}
             </div>
-          </div>
+          </motion.div>
         )}
 
         {/* Tab C: Technical Challenges & Troubleshooting */}
         {activeDeepDive === 'cases' && (
-          <div className="landscape-card rounded-3xl p-6 sm:p-8">
+          <motion.div
+            key="cases-tab"
+            initial={reduced ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
+            className="landscape-card rounded-3xl p-6 sm:p-8"
+          >
             <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#244B3C]/12 pb-5">
               <div>
                 <h3 className="font-serif font-medium text-[#26332D]">
@@ -452,12 +594,18 @@ export function DbaExperienceSection() {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         )}
 
         {/* Tab D: Beyond SQL */}
         {activeDeepDive === 'lessons' && (
-          <div className="landscape-card rounded-3xl p-6 sm:p-8">
+          <motion.div
+            key="lessons-tab"
+            initial={reduced ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
+            className="landscape-card rounded-3xl p-6 sm:p-8"
+          >
             <h3 className="font-serif font-medium text-[#26332D]">
               Beyond SQL: What I Learned Working with Databases
             </h3>
@@ -481,12 +629,18 @@ export function DbaExperienceSection() {
                 </div>
               ))}
             </div>
-          </div>
+          </motion.div>
         )}
 
         {/* Tab: Interactive SQL Lab & 50k Benchmark */}
         {activeDeepDive === 'lab' && (
-          <div className="space-y-4">
+          <motion.div
+            key="lab-tab"
+            initial={reduced ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
+            className="space-y-4"
+          >
             <div className="landscape-card flex flex-wrap items-center justify-between gap-4 rounded-3xl p-5 sm:p-6">
               <div className="flex items-center gap-2 text-[0.95rem] font-bold uppercase tracking-wider text-[#244B3C]">
                 <Layers className="h-4 w-4" aria-hidden="true" />
@@ -529,7 +683,7 @@ export function DbaExperienceSection() {
             </div>
 
             {labTab === 'sql-lab' ? <SqlLabPanel /> : <DbaShowcase />}
-          </div>
+          </motion.div>
         )}
       </div>
     </section>
