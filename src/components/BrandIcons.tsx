@@ -14,6 +14,32 @@ export function LinkedInIcon({ className = 'h-4 w-4' }: { className?: string }) 
   );
 }
 
+export function NatureLogo({ className = 'h-9 w-9' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true">
+      <defs>
+        <linearGradient id="navNatureBg" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#0E345A" />
+          <stop offset="100%" stopColor="#244B3C" />
+        </linearGradient>
+        <linearGradient id="navSun" x1="25" y1="7" x2="31" y2="17" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FDE68A" />
+          <stop offset="100%" stopColor="#F59E0B" />
+        </linearGradient>
+      </defs>
+      <rect width="40" height="40" rx="11" fill="url(#navNatureBg)" stroke="#A5F3FC" strokeOpacity="0.45" strokeWidth="1.4" />
+      <circle cx="27.5" cy="12" r="4" fill="url(#navSun)" />
+      {/* Back & front mountain silhouettes */}
+      <path d="M5 27L14.5 14L22.5 23.5L28 17.5L35 27H5Z" fill="#879F83" fillOpacity="0.88" />
+      <path d="M6 27L14.5 16L21 24L26.5 19L34 27H6Z" fill="#DDE8D9" fillOpacity="0.92" />
+      {/* Flowing ocean / river wave */}
+      <path d="M4.5 29.5C9.5 26.8 14.5 31.8 20 29.3C25.5 26.8 30.5 31.5 35.5 29V34C35.5 35.9 33.9 37.5 32 37.5H8C6.1 37.5 4.5 35.9 4.5 34V29.5Z" fill="#38BDF8" fillOpacity="0.82" />
+      {/* Leaf crest accent */}
+      <path d="M16 32.5C19 30.8 22.8 31.2 25 33.4C22.2 34.4 18.8 34.1 16 32.5Z" fill="#A7F3D0" />
+    </svg>
+  );
+}
+
 export function FigmaIcon({ className = 'h-4 w-4' }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">

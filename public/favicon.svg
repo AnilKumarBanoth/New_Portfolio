@@ -1,5 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#F6F4EC" stroke="#244B3C" stroke-width="2" />
-  <path d="M18 46L30.5 18H33.5L46 46H40.5L37.8 39.5H26.2L23.5 46H18ZM28 35H36L32 25.2L28 35Z" fill="#244B3C" />
-  <circle cx="48" cy="17" r="4.5" fill="#C57C56" />
+  <defs>
+    <linearGradient id="favNatureBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0E345A" />
+      <stop offset="100%" stop-color="#244B3C" />
+    </linearGradient>
+    <linearGradient id="favSun" x1="40" y1="12" x2="50" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE68A" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#favNatureBg)" stroke="#A5F3FC" stroke-opacity="0.45" stroke-width="2" />
+  <circle cx="44" cy="19" r="6.5" fill="url(#favSun)" />
+  <path d="M8 44L23 22L36 37L45 28L56 44H8Z" fill="#879F83" fill-opacity="0.9" />
+  <path d="M10 44L23 25L34 38L43 30L54 44H10Z" fill="#DDE8D9" fill-opacity="0.95" />
+  <path d="M7 47.5C15 43.2 23 51.2 32 47.2C41 43.2 49 50.8 57 46.8V54.5C57 57.5 54.5 60 51.5 60H12.5C9.5 60 7 57.5 7 54.5V47.5Z" fill="#38BDF8" fill-opacity="0.85" />
+  <path d="M25.5 52C30.5 49.3 36.5 50 40 53.5C35.5 55 30 54.6 25.5 52Z" fill="#A7F3D0" />
 </svg>

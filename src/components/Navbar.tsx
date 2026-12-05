@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Download, Menu, X } from 'lucide-react';
+import { NatureLogo } from './BrandIcons';
 import { PERSON } from '../data/profile';
 
 const NAV_ITEMS = [
@@ -201,9 +202,7 @@ export function Navbar() {
           }}
           className="flex shrink-0 items-center gap-2.5 rounded-lg px-1 py-1 text-white transition hover:text-cyan-200 focus-visible:outline-cyan-200"
         >
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-200/40 bg-white/10 font-mono text-sm font-bold text-cyan-100 backdrop-blur-xs">
-            AK
-          </span>
+          <NatureLogo className="h-9 w-9 shrink-0 shadow-sm transition-transform duration-200 hover:scale-105" />
           <span className="font-serif text-[1.15rem] font-medium tracking-tight">
             {PERSON.name}
           </span>
