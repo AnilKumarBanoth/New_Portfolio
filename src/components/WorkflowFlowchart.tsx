@@ -16,8 +16,8 @@ export function WorkflowFlowchart({
   return (
     <div className="rounded-2xl border border-[#244B3C]/15 bg-[#EFEDE2]/80 p-4 text-[#26332D] sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-[#244B3C]">{title}</h3>
-        <span className="font-mono text-[11px] text-[#54635A]">{steps.length} connected stages</span>
+        <h3 className="text-[0.88rem] font-bold uppercase tracking-wider text-[#244B3C]">{title}</h3>
+        <span className="font-mono text-[0.84rem] text-[#54635A]">{steps.length} connected stages</span>
       </div>
 
       {/* Connected SVG Flow Track on md+ and clean grid on small viewports */}
@@ -120,11 +120,11 @@ export function WorkflowFlowchart({
               key={step.label}
               className="rounded-xl border border-[#244B3C]/15 bg-[#FFFEFA] p-3"
             >
-              <span className="inline-block rounded-full bg-[#DDE8D9] px-2 py-0.5 font-mono text-[10px] font-bold text-[#244B3C]">
+              <span className="inline-block rounded-full bg-[#DDE8D9] px-2.5 py-0.5 font-mono text-[0.82rem] font-bold text-[#244B3C]">
                 0{i + 1}
               </span>
-              <div className="mt-1.5 text-xs font-bold text-[#26332D]">{step.label}</div>
-              <div className="mt-0.5 text-[11px] text-[#54635A]">{step.sublabel}</div>
+              <div className="mt-1.5 text-[0.94rem] font-bold text-[#26332D]">{step.label}</div>
+              <div className="mt-0.5 text-[0.86rem] text-[#54635A]">{step.sublabel}</div>
             </div>
           ))}
         </div>

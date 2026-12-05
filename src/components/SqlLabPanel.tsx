@@ -20,8 +20,8 @@ const SAMPLE_QUERIES: SampleQuery[] = [
   {
     id: 'core-skills',
     label: 'Core Verified Skills',
-    description: 'Filter verified Core skills grouped across engineering and design.',
-    sql: "SELECT name, category, experience_level, role_track FROM skills WHERE experience_level = 'Core';",
+    description: 'Filter verified skills used directly across projects and internship work.',
+    sql: "SELECT name, category, experience_level FROM skills WHERE experience_level = 'Used Directly';",
   },
   {
     id: 'featured-work',
@@ -98,17 +98,17 @@ export function SqlLabPanel() {
     <div className="landscape-card rounded-3xl p-6 sm:p-8">
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#244B3C]/12 pb-5">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#244B3C]/20 bg-[#DDE8D9] px-3 py-1 text-[11px] font-semibold text-[#244B3C]">
-            <Database className="h-3.5 w-3.5" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#244B3C]/20 bg-[#DDE8D9] px-3.5 py-1 text-[0.86rem] font-semibold text-[#244B3C]">
+            <Database className="h-4 w-4" aria-hidden="true" />
             <span>In-Browser SQLite WASM · Sample Demonstration Data</span>
           </span>
           <h3 className="mt-3 font-display text-2xl font-normal text-[#26332D] sm:text-3xl">
             Explore the Database Lab
           </h3>
-          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#54635A]">
+          <p className="mt-1.5 max-w-2xl text-[1rem] leading-relaxed text-[#54635A]">
             Inspect a real client-side SQLite schema populated with sample operational checks and
             verified portfolio records. Choose an example query below or edit a read-only{' '}
-            <code className="rounded bg-[#EFEDE2] px-1.5 py-0.5 font-mono text-xs text-[#244B3C]">
+            <code className="rounded bg-[#EFEDE2] px-1.5 py-0.5 font-mono text-[0.9rem] text-[#244B3C]">
               SELECT
             </code>{' '}
             statement.
@@ -119,17 +119,17 @@ export function SqlLabPanel() {
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#244B3C]/20 bg-[#FFFEFA] px-3.5 py-1.5 text-xs font-semibold text-[#26332D] transition hover:border-[#244B3C]"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#244B3C]/20 bg-[#FFFEFA] px-4 py-1.5 text-[0.9rem] font-semibold text-[#26332D] transition hover:border-[#244B3C]"
           >
-            <RotateCcw className="h-3.5 w-3.5 text-[#C57C56]" aria-hidden="true" />
+            <RotateCcw className="h-4 w-4 text-[#C57C56]" aria-hidden="true" />
             <span>Reset</span>
           </button>
           <button
             type="button"
             onClick={() => openTerminal(sqlText)}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#244B3C]/20 bg-[#EFEDE2] px-3.5 py-1.5 text-xs font-semibold text-[#244B3C] transition hover:bg-[#DDE8D9]"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#244B3C]/20 bg-[#EFEDE2] px-4 py-1.5 text-[0.9rem] font-semibold text-[#244B3C] transition hover:bg-[#DDE8D9]"
           >
-            <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
+            <Terminal className="h-4 w-4" aria-hidden="true" />
             <span>Full Terminal Modal</span>
           </button>
         </div>
@@ -140,11 +140,11 @@ export function SqlLabPanel() {
         <div className="space-y-4 lg:col-span-5">
           <div className="rounded-2xl border border-[#244B3C]/12 bg-[#EFEDE2]/75 p-4">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#244B3C]">
-                <Table2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 text-[0.88rem] font-bold uppercase tracking-wider text-[#244B3C]">
+                <Table2 className="h-4 w-4" aria-hidden="true" />
                 <span>Sample Schema</span>
               </span>
-              <span className="font-mono text-[10px] text-[#54635A]">
+              <span className="font-mono text-[0.82rem] text-[#54635A]">
                 {dbReady ? 'WASM Ready' : 'Loading…'}
               </span>
             </div>
@@ -154,8 +154,8 @@ export function SqlLabPanel() {
                   key={tbl.name}
                   className="rounded-xl border border-[#244B3C]/10 bg-[#FFFEFA] px-3 py-2"
                 >
-                  <div className="font-mono text-xs font-semibold text-[#244B3C]">{tbl.name}</div>
-                  <div className="mt-0.5 font-mono text-[10px] leading-relaxed text-[#54635A]">
+                  <div className="font-mono text-[0.9rem] font-semibold text-[#244B3C]">{tbl.name}</div>
+                  <div className="mt-0.5 font-mono text-[0.82rem] leading-relaxed text-[#54635A]">
                     {tbl.columns}
                   </div>
                 </div>
@@ -164,7 +164,7 @@ export function SqlLabPanel() {
           </div>
 
           <div>
-            <div className="mb-2 text-xs font-bold uppercase tracking-wider text-[#54635A]">
+            <div className="mb-2 text-[0.86rem] font-bold uppercase tracking-wider text-[#54635A]">
               Selectable Example Queries
             </div>
             <div className="grid gap-2">
@@ -181,8 +181,8 @@ export function SqlLabPanel() {
                         : 'border-[#244B3C]/12 bg-[#FFFEFA] text-[#3D4E45] hover:border-[#244B3C]/35'
                     }`}
                   >
-                    <div className="text-xs font-bold text-[#26332D]">{q.label}</div>
-                    <div className="mt-0.5 text-[11px] text-[#54635A]">{q.description}</div>
+                    <div className="text-[0.94rem] font-bold text-[#26332D]">{q.label}</div>
+                    <div className="mt-0.5 text-[0.88rem] text-[#54635A]">{q.description}</div>
                   </button>
                 );
               })}
@@ -194,16 +194,16 @@ export function SqlLabPanel() {
         <div className="flex flex-col gap-4 lg:col-span-7">
           <div className="landscape-code-panel rounded-2xl p-4">
             <div className="flex items-center justify-between gap-2">
-              <label htmlFor="inline-sql-editor" className="font-mono text-[11px] text-[#A8C5C7]">
+              <label htmlFor="inline-sql-editor" className="font-mono text-[0.86rem] text-[#A8C5C7]">
                 Read-Only SQL Query (Sample Data)
               </label>
               <button
                 type="button"
                 disabled={running || !sqlText.trim()}
                 onClick={() => runQuery(sqlText)}
-                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full bg-[#DDE8D9] px-3.5 py-1 font-mono text-xs font-semibold text-[#244B3C] transition hover:bg-[#FFFEFA] disabled:opacity-50"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#DDE8D9] px-4 py-1 font-mono text-[0.88rem] font-semibold text-[#244B3C] transition hover:bg-[#FFFEFA] disabled:opacity-50"
               >
-                <Play className="h-3 w-3" aria-hidden="true" />
+                <Play className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{running ? 'Running…' : 'Run Query'}</span>
               </button>
             </div>
@@ -212,34 +212,34 @@ export function SqlLabPanel() {
               rows={3}
               value={sqlText}
               onChange={(e) => setSqlText(e.target.value)}
-              className="mt-2.5 w-full resize-y rounded-xl border border-white/15 bg-[#13251E] p-3 font-mono text-xs leading-relaxed text-[#F6F4EC] focus:border-[#A8C5C7] focus:outline-none"
+              className="mt-2.5 w-full resize-y rounded-xl border border-white/15 bg-[#13251E] p-3 font-mono text-[0.9rem] leading-relaxed text-[#F6F4EC] focus:border-[#A8C5C7] focus:outline-none"
             />
           </div>
 
           <div className="flex-1 rounded-2xl border border-[#244B3C]/12 bg-[#FFFEFA] p-4">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#244B3C]/10 pb-2.5">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#244B3C]">
+              <span className="text-[0.88rem] font-bold uppercase tracking-wider text-[#244B3C]">
                 Query Output
               </span>
               {outcome?.ok && outcome.rows && (
-                <span className="font-mono text-[11px] text-[#54635A]">
+                <span className="font-mono text-[0.84rem] text-[#54635A]">
                   {outcome.rows.length} row(s) · {outcome.elapsedMs} ms
                 </span>
               )}
             </div>
 
             {!outcome ? (
-              <p className="py-8 text-center text-xs text-[#54635A]">
+              <p className="py-8 text-center text-[0.92rem] text-[#54635A]">
                 Initializing SQLite database…
               </p>
             ) : !outcome.ok ? (
-              <div className="mt-3 rounded-xl border border-[#C57C56]/40 bg-[#F5E7DF] p-3 text-xs text-[#8F4624]">
+              <div className="mt-3 rounded-xl border border-[#C57C56]/40 bg-[#F5E7DF] p-3 text-[0.92rem] text-[#8F4624]">
                 {outcome.message}
               </div>
             ) : outcome.columns && outcome.columns.length > 0 ? (
               <div className="mt-3 overflow-x-auto rounded-xl border border-[#244B3C]/12">
-                <table className="w-full border-collapse text-left text-xs">
-                  <thead className="bg-[#EFEDE2] text-[11px] font-bold uppercase tracking-wider text-[#244B3C]">
+                <table className="w-full border-collapse text-left text-[0.88rem]">
+                  <thead className="bg-[#EFEDE2] text-[0.84rem] font-bold uppercase tracking-wider text-[#244B3C]">
                     <tr>
                       {outcome.columns.map((col) => (
                         <th key={col} className="whitespace-nowrap px-3 py-2.5">
@@ -270,7 +270,7 @@ export function SqlLabPanel() {
                 </table>
               </div>
             ) : (
-              <pre className="mt-3 whitespace-pre-wrap rounded-xl bg-[#EFEDE2] p-3 font-mono text-xs text-[#26332D]">
+              <pre className="mt-3 whitespace-pre-wrap rounded-xl bg-[#EFEDE2] p-3 font-mono text-[0.9rem] text-[#26332D]">
                 {outcome.message}
               </pre>
             )}

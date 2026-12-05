@@ -13,6 +13,7 @@ export type TechIconKey =
   | 'python'
   | 'react'
   | 'typescript'
+  | 'javascript'
   | 'nextjs'
   | 'angular'
   | 'tailwind'
@@ -49,6 +50,13 @@ export function TechIcon({
         <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
           <rect x="2" y="2" width="20" height="20" rx="3" fill="#3178C6" />
           <path d="M6.5 11.2h5.8v1.6H10.2V19H8.4v-6.2H6.5v-1.6zm7 1.3c0-1 .8-1.5 2.4-1.5 1 0 1.8.2 2.4.5v1.6c-.6-.4-1.4-.6-2.1-.6-.7 0-1 .2-1 .6 0 .4.4.6 1.4.9 1.4.4 2.1 1 2.1 2.1 0 1.3-1 2.1-2.7 2.1-1.1 0-2-.2-2.6-.6v-1.6c.7.5 1.6.7 2.4.7.8 0 1.2-.2 1.2-.6 0-.4-.3-.6-1.3-.9-1.5-.4-2.2-1-2.2-2.2z" fill="#FFF" />
+        </svg>
+      );
+    case 'javascript':
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="3" fill="#F7DF1E" />
+          <path d="M10.4 17.3c0 1.3-.8 2-2.1 2-.9 0-1.5-.4-1.9-1l1.1-.7c.2.4.4.6.8.6.4 0 .6-.2.6-.8v-4.2h1.5v4.1zm2.2.8c.5.7 1.2 1.2 2.4 1.2 1.1 0 1.8-.6 1.8-1.5 0-1-.7-1.4-1.8-1.9l-.6-.3c-.6-.3-.9-.5-.9-.9 0-.4.3-.7.8-.7.5 0 .8.2 1.1.7l1-.7c-.5-.8-1.1-1.1-2.1-1.1-1.2 0-2 .8-2 1.8 0 1 .6 1.4 1.7 1.9l.6.3c.7.3 1 .5 1 1 0 .4-.4.7-1 .7-.7 0-1.1-.3-1.4-.9l-1.1.6z" fill="#111827" />
         </svg>
       );
     case 'nextjs':

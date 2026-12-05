@@ -36,9 +36,9 @@ function answerFromPortfolio(queryRaw: string): QaAnswer {
 
   if (/dba|intern|experience|mysql|innodb|gtid|binlog|clickhouse|backup|kubernetes|prometheus|pmm/.test(q)) {
     return {
-      text: `At Vision Waves Technologies (Jun–Aug 2026), Anil supported Dev, QA, SIT, Demo, and Production environments across MySQL, InnoDB Cluster, MySQL Shell, GTID, binlogs, ClickHouse, PostgreSQL, mysqldump backup/restore checks, Linux, Docker, Kubernetes, and Prometheus/PMM monitoring concepts.`,
-      linkLabel: 'Explore DBA Experience',
-      linkHref: '#dba-experience',
+      text: `At Vision Waves Technologies (Jun–Aug 2026), Anil worked as a Software Trainee (Database) across Dev, QA, SIT, Demo, and Production environments on MySQL, InnoDB Cluster, MySQL Shell, GTID, binlogs, ClickHouse, PostgreSQL, mysqldump backup/restore checks, Linux, Docker, Kubernetes, and Prometheus/PMM monitoring concepts.`,
+      linkLabel: 'Explore Experience',
+      linkHref: '#experience',
     };
   }
 
@@ -62,16 +62,16 @@ function answerFromPortfolio(queryRaw: string): QaAnswer {
     const list = matched.length > 0 ? matched : PROJECTS.slice(0, 4);
     return {
       text: list.map((p) => `• ${p.title} (${p.status}): ${p.result}`).join('\n'),
-      linkLabel: 'Explore Software Projects',
-      linkHref: '#featured-projects',
+      linkLabel: 'Explore Projects',
+      linkHref: '#projects',
     };
   }
 
   if (/figma|ui|ux|design|flowpay|bloomify|fitness|makeup/.test(q)) {
     return {
-      text: `Figma UI/UX Design is Anil's supporting specialization, including the What if Design UI/UX Fellowship (April 2025) and clickable Figma prototypes for Bloomify, Fitness Mobile App, Makeup Kit, plus FlowPay.`,
-      linkLabel: 'View Interface Design & Visual Thinking',
-      linkHref: '#ui-ux-design',
+      text: `Figma UI/UX Design is Anil's supporting skill, including the What if Design UI/UX Fellowship (April 2025) and clickable Figma prototypes for Bloomify, Fitness Mobile App, Makeup Kit, plus FlowPay.`,
+      linkLabel: 'View Design Skills',
+      linkHref: '#skills',
     };
   }
 
@@ -80,8 +80,8 @@ function answerFromPortfolio(queryRaw: string): QaAnswer {
     const certs = CERTIFICATIONS.map((c) => `${c.title} (${c.issuer})`).join(', ');
     return {
       text: `Education: ${edu}.\nCredentials listed: ${certs}.`,
-      linkLabel: 'View Education & Credentials',
-      linkHref: '#certifications',
+      linkLabel: 'View Education & Certificates',
+      linkHref: '#education',
     };
   }
 
@@ -128,7 +128,7 @@ export function AskAboutMeWidget() {
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Open Portfolio Q&A search"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#244B3C]/25 bg-[#244B3C] px-4 py-2.5 text-xs font-semibold text-[#F6F4EC] shadow-[0_12px_28px_-6px_rgba(36,75,60,0.4)] transition hover:bg-[#1B3B2F]"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#244B3C]/25 bg-[#244B3C] px-4 py-2.5 text-[0.9rem] font-semibold text-[#F6F4EC] shadow-[0_12px_28px_-6px_rgba(36,75,60,0.4)] transition hover:bg-[#1B3B2F]"
         >
           <HelpCircle className="h-4 w-4 text-[#DDE8D9]" aria-hidden="true" />
           <span>Portfolio Q&amp;A</span>
@@ -137,7 +137,7 @@ export function AskAboutMeWidget() {
         <div
           role="dialog"
           aria-label="Portfolio Q&A local lookup"
-          className="flex w-[min(360px,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border border-[#244B3C]/20 bg-[#F6F4EC] shadow-2xl"
+          className="flex w-[min(380px,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border border-[#244B3C]/20 bg-[#F6F4EC] shadow-2xl"
         >
           <div className="flex items-center justify-between border-b border-[#244B3C]/12 bg-[#EFEDE2] px-4 py-3">
             <div className="flex items-center gap-2.5">
@@ -145,8 +145,8 @@ export function AskAboutMeWidget() {
                 <Search className="h-4 w-4" aria-hidden="true" />
               </span>
               <div>
-                <div className="text-xs font-bold text-[#26332D]">Portfolio Q&amp;A</div>
-                <div className="text-[10px] font-medium text-[#54635A]">
+                <div className="text-[0.95rem] font-bold text-[#26332D]">Portfolio Q&amp;A</div>
+                <div className="text-[0.82rem] font-medium text-[#54635A]">
                   Local Search · Verified Portfolio Records
                 </div>
               </div>
@@ -161,7 +161,7 @@ export function AskAboutMeWidget() {
             </button>
           </div>
 
-          <div className="max-h-64 space-y-2.5 overflow-y-auto p-3.5 text-xs">
+          <div className="max-h-64 space-y-2.5 overflow-y-auto p-3.5 text-[0.9rem]">
             {messages.map((m, idx) => (
               <div
                 key={idx}
@@ -176,7 +176,7 @@ export function AskAboutMeWidget() {
                   <a
                     href={m.linkHref}
                     onClick={() => setOpen(false)}
-                    className="mt-1.5 inline-block text-[11px] font-bold text-[#9E5532] underline underline-offset-2"
+                    className="mt-1.5 inline-block text-[0.88rem] font-bold text-[#9E5532] underline underline-offset-2"
                   >
                     {m.linkLabel} →
                   </a>
@@ -191,7 +191,7 @@ export function AskAboutMeWidget() {
                 key={p}
                 type="button"
                 onClick={() => submitQuery(p)}
-                className="rounded-full border border-[#244B3C]/15 bg-[#FFFEFA] px-2.5 py-1 text-[10px] font-semibold text-[#3D4E45] hover:border-[#244B3C]"
+                className="rounded-full border border-[#244B3C]/15 bg-[#FFFEFA] px-3 py-1 text-[0.82rem] font-semibold text-[#3D4E45] hover:border-[#244B3C]"
               >
                 {p}
               </button>
@@ -211,7 +211,7 @@ export function AskAboutMeWidget() {
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about DBA work, projects, skills..."
               aria-label="Search portfolio Q&A"
-              className="min-w-0 flex-1 rounded-full border border-[#244B3C]/20 bg-[#F6F4EC] px-3.5 py-2 text-xs text-[#26332D] placeholder-[#68766D] focus:border-[#244B3C] focus:outline-none"
+              className="min-w-0 flex-1 rounded-full border border-[#244B3C]/20 bg-[#F6F4EC] px-3.5 py-2 text-[0.9rem] text-[#26332D] placeholder-[#68766D] focus:border-[#244B3C] focus:outline-none"
             />
             <button
               type="submit"

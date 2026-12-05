@@ -4,13 +4,15 @@ import { MotionConfig } from 'framer-motion';
 import { StudioProvider, useStudio } from './context/StudioContext';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { QuickSnapshotStrip } from './components/QuickSnapshotStrip';
-import { AboutSection, ContactSection, Footer, SkillsSection } from './components/ProfileSections';
-import { DbaExperienceSection } from './components/DbaExperienceSection';
+import {
+  AboutSection,
+  ContactSection,
+  EducationSection,
+  Footer,
+  SkillsSection,
+} from './components/ProfileSections';
 import { ProjectsSection } from './components/ProjectsSection';
-import { GitHubLiveSection } from './components/GitHubLiveSection';
-import { DesignShowcaseSection } from './components/DesignShowcaseSection';
-import { AiWorkflowSection } from './components/AiWorkflowSection';
+import { DbaExperienceSection } from './components/DbaExperienceSection';
 import { LivingLandscape } from './components/LivingLandscape';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -51,23 +53,14 @@ function HomePage() {
     };
   }, []);
 
-  const publicRepoCount = repos.filter(
-    (r) => !r.fork && !/blackcoffer|customer-data-analysis/i.test(r.name),
-  ).length;
-
   return (
     <main id="main-content" tabIndex={-1}>
       <HeroSection />
-      <QuickSnapshotStrip repoCount={publicRepoCount} />
       <AboutSection />
-      <DbaExperienceSection />
-      <ProjectsSection />
-      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
-        <GitHubLiveSection repos={repos} source={source} loading={loading} />
-      </section>
-      <DesignShowcaseSection />
+      <ProjectsSection repos={repos} source={source} loading={loading} />
       <SkillsSection />
-      <AiWorkflowSection />
+      <DbaExperienceSection />
+      <EducationSection />
       <ContactSection />
     </main>
   );
@@ -81,7 +74,7 @@ function AppShell() {
       <div className="relative min-h-screen bg-transparent text-[#26332D]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#244B3C] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#F6F4EC]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#244B3C] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#F6F4EC]"
         >
           Skip to main content
         </a>

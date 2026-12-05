@@ -1,37 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://anilbanoth.dev/</loc>
+    <loc>https://new-portfolio-brown-omega.vercel.app/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://anilbanoth.dev/projects/jalaganga-borewells-erp</loc>
+    <loc>https://new-portfolio-brown-omega.vercel.app/projects/jalaganga-borewells-erp</loc>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://anilbanoth.dev/projects/stratapulse-reliability-platform</loc>
+    <loc>https://new-portfolio-brown-omega.vercel.app/projects/stratapulse-reliability-platform</loc>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://anilbanoth.dev/projects/amrutam-telemedicine-backend</loc>
+    <loc>https://new-portfolio-brown-omega.vercel.app/projects/amrutam-telemedicine-backend</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://anilbanoth.dev/projects/hrone-attendance-analytics-api</loc>
+    <loc>https://new-portfolio-brown-omega.vercel.app/projects/hrone-attendance-analytics-api</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://anilbanoth.dev/projects/enterprise-hr-management</loc>
+    <loc>https://new-portfolio-brown-omega.vercel.app/projects/enterprise-hr-management</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://anilbanoth.dev/projects/taskflow-pro</loc>
+    <loc>https://new-portfolio-brown-omega.vercel.app/projects/taskflow-pro</loc>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>

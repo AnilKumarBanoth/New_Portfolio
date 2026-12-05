@@ -44,7 +44,7 @@ export function AllRepositoriesSection({ repos }: { repos: GitHubRepoSummary[] }
     <div id="repositories" className="landscape-card rounded-3xl p-6 sm:p-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-[#9E5532]">
+          <p className="text-[0.88rem] font-bold uppercase tracking-wider text-[#9E5532]">
             Repository Archive ({cleanRepos.length} Public)
           </p>
           <h4 className="mt-1 font-serif text-2xl font-medium text-[#26332D]">
@@ -52,7 +52,7 @@ export function AllRepositoriesSection({ repos }: { repos: GitHubRepoSummary[] }
           </h4>
         </div>
 
-        <div className="inline-flex rounded-full border border-[#244B3C]/15 bg-[#EFEDE2] p-1 text-xs">
+        <div className="inline-flex rounded-full border border-[#244B3C]/15 bg-[#EFEDE2] p-1 text-[0.88rem]">
           <button
             type="button"
             onClick={() => setViewMode('grid')}
@@ -91,7 +91,7 @@ export function AllRepositoriesSection({ repos }: { repos: GitHubRepoSummary[] }
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search repo name, stack, topic..."
             aria-label="Search GitHub repositories"
-            className="w-full rounded-full border border-[#244B3C]/20 bg-[#FFFEFA] py-2.5 pl-10 pr-4 text-xs text-[#26332D] placeholder-[#54635A] focus:border-[#244B3C] focus:outline-none"
+            className="w-full rounded-full border border-[#244B3C]/20 bg-[#FFFEFA] py-2.5 pl-10 pr-4 text-[0.92rem] text-[#26332D] placeholder-[#54635A] focus:border-[#244B3C] focus:outline-none"
           />
         </div>
 
@@ -101,7 +101,7 @@ export function AllRepositoriesSection({ repos }: { repos: GitHubRepoSummary[] }
               key={lang}
               type="button"
               onClick={() => setSelectedLang(lang)}
-              className={`rounded-full border px-3 py-1.5 text-[11px] font-semibold transition ${
+              className={`rounded-full border px-3 py-1.5 text-[0.86rem] font-semibold transition ${
                 selectedLang === lang
                   ? 'border-[#244B3C] bg-[#244B3C] text-[#F6F4EC]'
                   : 'border-[#244B3C]/15 bg-[#FFFEFA] text-[#3D4E45] hover:border-[#244B3C]/40'
@@ -123,24 +123,24 @@ export function AllRepositoriesSection({ repos }: { repos: GitHubRepoSummary[] }
               <div>
                 <RepoArchitectureSvg repo={repo} />
                 <div className="mt-3 flex items-center justify-between gap-2">
-                  <h5 className="truncate text-sm font-bold text-[#26332D]">{repo.name}</h5>
-                  <span className="shrink-0 font-mono text-[10px] text-[#54635A]">
+                  <h5 className="truncate text-[0.98rem] font-bold text-[#26332D]">{repo.name}</h5>
+                  <span className="shrink-0 font-mono text-[0.82rem] text-[#54635A]">
                     {formatRelativeTime(repo.pushedAt)}
                   </span>
                 </div>
-                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#54635A]">
+                <p className="mt-1.5 line-clamp-2 text-[0.9rem] leading-relaxed text-[#54635A]">
                   {repo.description || `Open-source ${repo.language} engineering repository.`}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-1">
                   {repo.language && (
-                    <span className="rounded-full border border-[#244B3C]/15 bg-[#DDE8D9] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#244B3C]">
+                    <span className="rounded-full border border-[#244B3C]/15 bg-[#DDE8D9] px-2.5 py-0.5 font-mono text-[0.82rem] font-semibold text-[#244B3C]">
                       {repo.language}
                     </span>
                   )}
                   {repo.topics.slice(0, 3).map((t) => (
                     <span
                       key={t}
-                      className="rounded-full border border-[#244B3C]/12 bg-[#F6F4EC] px-2 py-0.5 font-mono text-[10px] text-[#54635A]"
+                      className="rounded-full border border-[#244B3C]/12 bg-[#F6F4EC] px-2.5 py-0.5 font-mono text-[0.82rem] text-[#54635A]"
                     >
                       {t}
                     </span>
@@ -148,7 +148,7 @@ export function AllRepositoriesSection({ repos }: { repos: GitHubRepoSummary[] }
                 </div>
               </div>
 
-              <div className="mt-4 flex items-center justify-between border-t border-[#244B3C]/10 pt-3 text-xs font-semibold">
+              <div className="mt-4 flex items-center justify-between border-t border-[#244B3C]/10 pt-3 text-[0.9rem] font-semibold">
                 <a
                   href={repo.htmlUrl}
                   target="_blank"
@@ -175,8 +175,8 @@ export function AllRepositoriesSection({ repos }: { repos: GitHubRepoSummary[] }
         </div>
       ) : (
         <div className="mt-6 overflow-x-auto rounded-2xl border border-[#244B3C]/12 bg-[#FFFEFA]">
-          <table className="w-full text-left text-xs">
-            <thead className="border-b border-[#244B3C]/12 bg-[#EFEDE2] text-[10px] font-bold uppercase tracking-wider text-[#244B3C]">
+          <table className="w-full text-left text-[0.9rem]">
+            <thead className="border-b border-[#244B3C]/12 bg-[#EFEDE2] text-[0.82rem] font-bold uppercase tracking-wider text-[#244B3C]">
               <tr>
                 <th className="px-4 py-3">Repository</th>
                 <th className="px-4 py-3">Description</th>

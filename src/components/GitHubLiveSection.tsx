@@ -68,7 +68,7 @@ export function GitHubLiveSection({
       <div className="landscape-card rounded-3xl p-6 sm:p-8">
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#244B3C]/12 pb-5">
           <div>
-            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#244B3C]">
+            <p className="inline-flex items-center gap-1.5 text-[0.88rem] font-bold uppercase tracking-wider text-[#244B3C]">
               <GitHubIcon className="h-4 w-4" />
               <span>GitHub Snapshot · @{PERSON.githubHandle}</span>
             </p>
@@ -78,7 +78,7 @@ export function GitHubLiveSection({
           </div>
 
           <span
-            className={`rounded-full border px-3 py-1 text-[11px] font-semibold ${
+            className={`rounded-full border px-3 py-1 text-[0.84rem] font-semibold ${
               source === 'live'
                 ? 'border-[#244B3C]/25 bg-[#DDE8D9] text-[#244B3C]'
                 : 'border-[#C57C56]/35 bg-[#F5E7DF] text-[#8F4624]'
@@ -91,34 +91,34 @@ export function GitHubLiveSection({
         {/* Compact Summary Row */}
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
           <div className="rounded-2xl border border-[#244B3C]/12 bg-[#EFEDE2]/75 p-4">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#54635A]">
+            <div className="text-[0.84rem] font-semibold uppercase tracking-wider text-[#54635A]">
               Public Original Repos
             </div>
             <div className="mt-1 font-serif text-3xl font-medium text-[#244B3C]">
               {visibleRepos.length}
             </div>
-            <div className="mt-0.5 text-xs text-[#54635A]">Non-fork repositories</div>
+            <div className="mt-0.5 text-[0.88rem] text-[#54635A]">Non-fork repositories</div>
           </div>
 
           <div className="rounded-2xl border border-[#244B3C]/12 bg-[#EFEDE2]/75 p-4">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#54635A]">
+            <div className="text-[0.84rem] font-semibold uppercase tracking-wider text-[#54635A]">
               Live Deployed URLs
             </div>
             <div className="mt-1 font-serif text-3xl font-medium text-[#26332D]">
               {visibleRepos.filter((r) => Boolean(r.homepage)).length}
             </div>
-            <div className="mt-0.5 text-xs text-[#54635A]">Repos with verified homepage links</div>
+            <div className="mt-0.5 text-[0.88rem] text-[#54635A]">Repos with verified homepage links</div>
           </div>
 
           <div className="rounded-2xl border border-[#244B3C]/12 bg-[#EFEDE2]/75 p-4">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#54635A]">
+            <div className="text-[0.84rem] font-semibold uppercase tracking-wider text-[#54635A]">
               Main Languages
             </div>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {topLanguages.slice(0, 4).map((l) => (
                 <span
                   key={l.name}
-                  className="rounded-full border border-[#244B3C]/15 bg-[#FFFEFA] px-2.5 py-0.5 text-xs font-semibold text-[#26332D]"
+                  className="rounded-full border border-[#244B3C]/15 bg-[#FFFEFA] px-2.5 py-0.5 text-[0.86rem] font-semibold text-[#26332D]"
                 >
                   {l.name}
                 </span>
@@ -130,16 +130,16 @@ export function GitHubLiveSection({
         {/* Language Bars + Recent Repositories */}
         <div className="mt-6 grid gap-6 lg:grid-cols-12">
           <div className="rounded-2xl border border-[#244B3C]/12 bg-[#FFFEFA] p-5 lg:col-span-5">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#244B3C]">
+            <div className="flex items-center gap-2 text-[0.88rem] font-bold uppercase tracking-wider text-[#244B3C]">
               <GitBranch className="h-4 w-4" aria-hidden="true" />
               <span>Language Share (By Repo Count)</span>
             </div>
             <div className="mt-4 space-y-3">
               {topLanguages.map((lang) => (
                 <div key={lang.name}>
-                  <div className="flex items-center justify-between text-xs font-medium">
+                  <div className="flex items-center justify-between text-[0.9rem] font-medium">
                     <span className="text-[#26332D]">{lang.name}</span>
-                    <span className="font-mono text-[11px] text-[#54635A]">
+                    <span className="font-mono text-[0.84rem] text-[#54635A]">
                       {lang.count} repos ({lang.pct}%)
                     </span>
                   </div>
@@ -156,7 +156,7 @@ export function GitHubLiveSection({
 
           <div className="rounded-2xl border border-[#244B3C]/12 bg-[#FFFEFA] p-5 lg:col-span-7">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#244B3C]">
+              <div className="flex items-center gap-2 text-[0.88rem] font-bold uppercase tracking-wider text-[#244B3C]">
                 <GitCommitHorizontal className="h-4 w-4" aria-hidden="true" />
                 <span>Recent Repositories</span>
               </div>
@@ -164,7 +164,7 @@ export function GitHubLiveSection({
                 href={PERSON.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-semibold text-[#9E5532] hover:underline"
+                className="text-[0.9rem] font-semibold text-[#9E5532] hover:underline"
               >
                 View GitHub Profile ↗
               </a>
@@ -182,20 +182,20 @@ export function GitHubLiveSection({
                         href={repo.htmlUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="truncate text-xs font-bold text-[#26332D] hover:text-[#244B3C] hover:underline"
+                        className="truncate text-[0.94rem] font-bold text-[#26332D] hover:text-[#244B3C] hover:underline"
                       >
                         {repo.name}
                       </a>
-                      <span className="rounded-full border border-[#244B3C]/15 bg-[#FFFEFA] px-2 py-0.5 font-mono text-[10px] text-[#244B3C]">
+                      <span className="rounded-full border border-[#244B3C]/15 bg-[#FFFEFA] px-2.5 py-0.5 font-mono text-[0.82rem] text-[#244B3C]">
                         {repo.language}
                       </span>
                     </div>
-                    <p className="mt-0.5 truncate text-xs text-[#54635A]">
+                    <p className="mt-0.5 truncate text-[0.88rem] text-[#54635A]">
                       {repo.description || `Public ${repo.language} repository`}
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-2.5 text-[11px] text-[#54635A]">
+                  <div className="flex items-center gap-2.5 text-[0.84rem] text-[#54635A]">
                     <span className="font-mono">{formatRelativeTime(repo.pushedAt)}</span>
                     {repo.homepage && (
                       <a
@@ -205,7 +205,7 @@ export function GitHubLiveSection({
                         className="inline-flex items-center gap-1 rounded-full border border-[#244B3C]/20 bg-[#DDE8D9] px-2.5 py-0.5 font-semibold text-[#244B3C] hover:bg-[#244B3C] hover:text-[#F6F4EC]"
                       >
                         <span>Live</span>
-                        <ExternalLink className="h-2.5 w-2.5" aria-hidden="true" />
+                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
                       </a>
                     )}
                   </div>
@@ -217,14 +217,14 @@ export function GitHubLiveSection({
 
         {/* Secondary Expandable Archive Trigger */}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#244B3C]/12 pt-5">
-          <p className="text-xs text-[#54635A]">
+          <p className="text-[0.94rem] text-[#54635A]">
             Want to browse all {visibleRepos.length} repositories by language or keyword?
           </p>
           <button
             type="button"
             onClick={() => setArchiveOpen((prev) => !prev)}
             aria-expanded={archiveOpen}
-            className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#244B3C]/25 bg-[#FFFEFA] px-4 py-2 text-xs font-semibold text-[#244B3C] transition hover:border-[#244B3C] hover:bg-[#DDE8D9]/50"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[#244B3C]/25 bg-[#FFFEFA] px-4 py-2 text-[0.9rem] font-semibold text-[#244B3C] transition hover:border-[#244B3C] hover:bg-[#DDE8D9]/50"
           >
             <span>{archiveOpen ? 'Hide Full Repository Explorer' : `Browse All ${visibleRepos.length} Repositories`}</span>
             {archiveOpen ? (

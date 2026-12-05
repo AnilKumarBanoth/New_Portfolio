@@ -84,7 +84,7 @@ export async function getPortfolioDatabase(): Promise<Database> {
     for (const grp of SKILL_GROUPS) {
       for (const item of grp.items) {
         db.run(
-          `INSERT INTO skills VALUES (${skillId++}, ${esc(item.name)}, ${esc(grp.title)}, ${esc(item.level)}, ${esc(grp.roleRelevance.join(' | '))});`,
+          `INSERT INTO skills VALUES (${skillId++}, ${esc(item.name)}, ${esc(grp.title)}, ${esc(item.level)}, ${esc(grp.id)});`,
         );
       }
     }

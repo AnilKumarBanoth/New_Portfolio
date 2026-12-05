@@ -190,46 +190,46 @@ export function SqlTerminalModal() {
         id: 'role-design',
         group: 'Focus Track',
         title: 'Switch Focus → UI/UX & Interactive Design',
-        hint: 'Figma, Wireframes, React UI',
+        hint: 'Figma, Storyline 360, React UI',
         action: () => {
           setActiveRole('DESIGN');
           jumpSection('home');
         },
       },
       {
-        id: 'sec-dba',
-        group: 'Sections',
-        title: 'Go to DBA Experience & Troubleshooting',
-        hint: '#dba-experience',
-        action: () => jumpSection('dba-experience'),
-      },
-      {
         id: 'sec-projects',
         group: 'Sections',
-        title: 'Go to Selected Software Projects',
-        hint: '#featured-projects',
-        action: () => jumpSection('featured-projects'),
-      },
-      {
-        id: 'sec-about',
-        group: 'Sections',
-        title: 'Go to About & Credentials',
-        hint: '#about',
-        action: () => jumpSection('about'),
-      },
-      {
-        id: 'sec-design',
-        group: 'Sections',
-        title: 'Go to Interface Design & Visual Thinking',
-        hint: '#ui-ux-design',
-        action: () => jumpSection('ui-ux-design'),
+        title: 'Go to Featured Projects',
+        hint: '#projects',
+        action: () => jumpSection('projects'),
       },
       {
         id: 'sec-skills',
         group: 'Sections',
-        title: 'Go to Technical Skills',
+        title: 'Go to Technical Skills & Design',
         hint: '#skills',
         action: () => jumpSection('skills'),
+      },
+      {
+        id: 'sec-experience',
+        group: 'Sections',
+        title: 'Go to Experience (Software Trainee — Database)',
+        hint: '#experience',
+        action: () => jumpSection('experience'),
+      },
+      {
+        id: 'sec-education',
+        group: 'Sections',
+        title: 'Go to Education & Certificates',
+        hint: '#education',
+        action: () => jumpSection('education'),
+      },
+      {
+        id: 'sec-about',
+        group: 'Sections',
+        title: 'Go to About',
+        hint: '#about',
+        action: () => jumpSection('about'),
       },
       {
         id: 'sec-contact',
@@ -302,11 +302,10 @@ export function SqlTerminalModal() {
               <button
                 type="button"
                 onClick={() => setCommandMode('palette')}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
-                  commandMode === 'palette'
-                    ? 'bg-[#DDE8D9] text-[#244B3C]'
-                    : 'text-[#A8C5C7] hover:text-white'
-                }`}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[0.88rem] font-semibold transition ${commandMode === 'palette'
+                  ? 'bg-[#DDE8D9] text-[#244B3C]'
+                  : 'text-[#A8C5C7] hover:text-white'
+                  }`}
               >
                 <Command className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Command Menu</span>
@@ -314,19 +313,18 @@ export function SqlTerminalModal() {
               <button
                 type="button"
                 onClick={() => setCommandMode('sql')}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
-                  commandMode === 'sql'
-                    ? 'bg-[#DDE8D9] text-[#244B3C]'
-                    : 'text-[#A8C5C7] hover:text-white'
-                }`}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[0.88rem] font-semibold transition ${commandMode === 'sql'
+                  ? 'bg-[#DDE8D9] text-[#244B3C]'
+                  : 'text-[#A8C5C7] hover:text-white'
+                  }`}
               >
                 <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>SQLite Playground</span>
               </button>
             </div>
 
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#879F83]/40 bg-[#244B3C] px-2.5 py-0.5 font-mono text-[10px] text-[#DDE8D9]">
-              <ShieldCheck className="h-3 w-3" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#879F83]/40 bg-[#244B3C] px-2.5 py-0.5 font-mono text-[0.82rem] text-[#DDE8D9]">
+              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{dbReady ? 'SQLite WASM · Read-Only' : 'Initializing SQLite…'}</span>
             </span>
           </div>
@@ -357,10 +355,10 @@ export function SqlTerminalModal() {
                   }
                 }}
                 placeholder="Jump to section, case study, or launch SQLite Playground..."
-                className="flex-1 bg-transparent text-sm text-white placeholder-[#879F83] focus:outline-none"
+                className="flex-1 bg-transparent text-[0.95rem] text-white placeholder-[#879F83] focus:outline-none"
                 aria-label="Command menu search"
               />
-              <span className="font-mono text-[10px] text-[#A8C5C7]">ESC to close</span>
+              <span className="font-mono text-[0.82rem] text-[#A8C5C7]">ESC to close</span>
             </div>
 
             <div className="flex-1 space-y-1.5 overflow-y-auto p-4">
@@ -372,12 +370,12 @@ export function SqlTerminalModal() {
                   className="flex w-full items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-left transition hover:border-[#A8C5C7]/50 hover:bg-white/[0.09]"
                 >
                   <div>
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#C57C56]">
+                    <div className="text-[0.8rem] font-bold uppercase tracking-wider text-[#F4B490]">
                       {act.group}
                     </div>
-                    <div className="mt-0.5 text-sm font-semibold text-[#F6F4EC]">{act.title}</div>
+                    <div className="mt-0.5 text-[0.98rem] font-semibold text-[#F6F4EC]">{act.title}</div>
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-[#A8C5C7]">
+                  <div className="flex items-center gap-2 text-[0.88rem] text-[#A8C5C7]">
                     <span className="hidden sm:inline">{act.hint}</span>
                     {act.id === 'cv-download' ? (
                       <Download className="h-4 w-4 text-[#DDE8D9]" aria-hidden="true" />
@@ -392,8 +390,8 @@ export function SqlTerminalModal() {
         ) : (
           <>
             <div className="flex flex-wrap items-center gap-1.5 border-b border-white/10 bg-[#182C24] px-4 py-2.5">
-              <span className="mr-1 inline-flex items-center gap-1 font-mono text-[11px] text-[#A8C5C7]">
-                <Sparkles className="h-3 w-3 text-[#C57C56]" aria-hidden="true" />
+              <span className="mr-1 inline-flex items-center gap-1 font-mono text-[0.85rem] text-[#A8C5C7]">
+                <Sparkles className="h-3.5 w-3.5 text-[#F4B490]" aria-hidden="true" />
                 <span>Examples:</span>
               </span>
               {EXAMPLE_QUERIES.map((q) => (
@@ -401,7 +399,7 @@ export function SqlTerminalModal() {
                   key={q.label}
                   type="button"
                   onClick={() => runCommand(q.cmd)}
-                  className="rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-1 font-mono text-[11px] text-[#F6F4EC] transition hover:border-[#DDE8D9]/60 hover:bg-[#DDE8D9]/15"
+                  className="rounded-full border border-white/15 bg-white/[0.05] px-3 py-1 font-mono text-[0.84rem] text-[#F6F4EC] transition hover:border-[#DDE8D9]/60 hover:bg-[#DDE8D9]/15"
                 >
                   {q.label}
                 </button>
@@ -410,7 +408,7 @@ export function SqlTerminalModal() {
 
             <div
               ref={scrollRef}
-              className="flex-1 space-y-4 overflow-y-auto p-4 font-mono text-xs leading-relaxed"
+              className="flex-1 space-y-4 overflow-y-auto p-4 font-mono text-[0.9rem] leading-relaxed"
             >
               {entries.length === 0 && (
                 <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-[#DDE8D9]">
@@ -439,7 +437,7 @@ export function SqlTerminalModal() {
                   ) : entry.outcome.columns && entry.outcome.columns.length > 0 ? (
                     <div className="ml-5 space-y-1.5">
                       <div className="overflow-x-auto rounded-xl border border-white/10 bg-[#13251E]">
-                        <table className="w-full border-collapse text-left text-[11px]">
+                        <table className="w-full border-collapse text-left text-[0.85rem]">
                           <thead>
                             <tr className="border-b border-white/10 bg-white/[0.05] text-[#DDE8D9]">
                               {entry.outcome.columns.map((col) => (
@@ -469,7 +467,7 @@ export function SqlTerminalModal() {
                           </tbody>
                         </table>
                       </div>
-                      <div className="text-[11px] text-[#A8C5C7]">
+                      <div className="text-[0.84rem] text-[#A8C5C7]">
                         {entry.outcome.rows?.length ?? 0} row(s) returned in{' '}
                         {entry.outcome.elapsedMs} ms
                       </div>
@@ -484,7 +482,7 @@ export function SqlTerminalModal() {
             </div>
 
             <div className="flex items-center gap-2 border-t border-white/10 bg-[#152820] px-4 py-3">
-              <span className="font-mono text-xs font-semibold text-[#C57C56]">sqlite&gt;</span>
+              <span className="font-mono text-[0.9rem] font-semibold text-[#F4B490]">sqlite&gt;</span>
               <input
                 ref={sqlInputRef}
                 type="text"
@@ -492,14 +490,14 @@ export function SqlTerminalModal() {
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleSqlKeyDown}
                 placeholder="Type SQL (e.g. SELECT * FROM projects;) or 'help'"
-                className="flex-1 bg-transparent font-mono text-xs text-white placeholder-[#879F83] focus:outline-none"
+                className="flex-1 bg-transparent font-mono text-[0.9rem] text-white placeholder-[#879F83] focus:outline-none"
                 aria-label="SQL command input"
               />
               <button
                 type="button"
                 disabled={running || !input.trim()}
                 onClick={() => runCommand(input)}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#DDE8D9] px-3.5 py-1.5 font-mono text-xs font-semibold text-[#244B3C] transition hover:bg-white disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#DDE8D9] px-4 py-2 font-mono text-[0.88rem] font-semibold text-[#244B3C] transition hover:bg-white disabled:opacity-40"
               >
                 <Play className="h-3 w-3" aria-hidden="true" />
                 <span>Run</span>

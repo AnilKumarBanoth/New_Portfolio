@@ -14,9 +14,8 @@ export interface RoleProfile {
 }
 
 export const HIRING_LOGISTICS = {
-  availabilityStatus: 'Open to Work',
-  targetTracks:
-    'Database Administrator (DBA) · Database / SQL Engineer · Software / Full-Stack Engineer · UI/UX Designer',
+  availabilityStatus: 'Open to Work · Fresher (B.Tech 2026)',
+  targetTracks: 'Software Trainee · Junior Software Engineer · Full-Stack · SQL & Databases',
   locations: 'Hyderabad, India · Remote Friendly',
 } as const;
 
@@ -24,33 +23,14 @@ export const PERSON = {
   name: 'Banoth Anil Kumar',
   alternateName: 'Anil Kumar Banoth',
   brandMark: 'anil.banoth',
-  siteUrl: 'https://anilbanoth.dev',
+  siteUrl: 'https://new-portfolio-brown-omega.vercel.app',
   location: 'Hyderabad, India',
   remoteNote: 'Remote Friendly',
-  statusBadge: 'Open to Opportunities',
-  positioningHeadline: 'Building reliable data systems and thoughtful software experiences.',
+  statusBadge: 'Open to Work · B.Tech 2026',
+  positioningHeadline:
+    'Software Trainee / Junior Software Engineer | Full-Stack · SQL · Databases',
   supportingDescription:
-    'Focused on database engineering, software development, and user-centred interface design.',
-  focusAreas: [
-    {
-      id: 'DBA' as RoleKey,
-      title: 'Database & Data Systems',
-      summary:
-        'MySQL, InnoDB Cluster, GTID, binlogs, ClickHouse, PostgreSQL schemas, and backup verification.',
-    },
-    {
-      id: 'FULL-STACK' as RoleKey,
-      title: 'Software Engineering',
-      summary:
-        'Java Spring Boot, Node.js, FastAPI, React, Next.js, TypeScript, REST APIs, and Docker.',
-    },
-    {
-      id: 'DESIGN' as RoleKey,
-      title: 'UI/UX Design with Figma',
-      summary:
-        'Supporting specialization in user flows, wireframes, component systems, and clickable Figma prototypes.',
-    },
-  ],
+    'B.Tech 2026 graduate. I build web apps with React, Node.js and Spring Boot, backed by hands-on database experience.',
   partTimeNote:
     'Currently undertaking part-time Articulate Storyline 360 content-development work on selected client projects alongside my primary focus on IT and software engineering.',
   email: 'anilbanoth.nayak@gmail.com',
@@ -66,72 +46,51 @@ export const PERSON = {
 } as const;
 
 export const ROLE_PROFILES: Record<RoleKey, RoleProfile> = {
-  DBA: {
-    id: 'DBA',
-    label: 'Database & Data Systems',
-    shortTag: 'MySQL · InnoDB · ClickHouse · PostgreSQL',
-    fullTitle: 'Database Administrator (DBA) & Database / SQL Engineer',
-    headline:
-      'Keeping relational and analytical databases observable, consistent, and recoverable.',
-    intro:
-      'Software Trainee (DBA) Intern at Vision Waves Technologies (Jun–Aug 2026) supporting Development, QA, SIT, Demo, and Production environments across MySQL, InnoDB Cluster, GTID, binlogs, ClickHouse, PostgreSQL, backups, Linux, Docker, and Kubernetes.',
-    highlights: [
-      'Vision Waves Technologies DBA Intern (Jun–Aug 2026)',
-      'MySQL InnoDB Cluster · GTID · Binary Logs · Slow-Query Checks',
-      'mysqldump & MySQL Shell Backup/Restore · Linux & K8s Health Checks',
-    ],
-    highlightedSkills: [
-      'MySQL & InnoDB',
-      'MySQL Shell & mysqldump',
-      'InnoDB Cluster & Router',
-      'PostgreSQL & Supabase',
-      'ClickHouse',
-      'GTID & Binary Logs',
-    ],
-  },
   'FULL-STACK': {
     id: 'FULL-STACK',
     label: 'Software Engineering',
-    shortTag: 'Java · Spring Boot · Node.js · FastAPI · React',
-    fullTitle: 'Software Engineer / Full-Stack Developer',
+    shortTag: 'React · Node.js · Spring Boot · TypeScript',
+    fullTitle: 'Software Trainee / Junior Software Engineer',
     headline:
-      'Engineering modular backends, SQL/NoSQL data layers, and responsive web applications.',
+      'Building responsive web applications and REST APIs with React, Node.js, and Spring Boot.',
     intro:
-      'B.Tech CSE graduate (May 2026) building full-stack and backend systems with Next.js, TypeScript, Express, FastAPI, Java Spring Boot, PostgreSQL, MySQL, and MongoDB—backed by Docker and Kubernetes configurations.',
+      'B.Tech 2026 CSE graduate building full-stack projects with React, Next.js, Node.js, Express, Java Spring Boot, Python FastAPI, PostgreSQL, MySQL, and MongoDB.',
     highlights: [
       'Jalaganga Borewells ERP (Next.js + Supabase PostgreSQL, Live on Vercel)',
       'StrataPulse (Express 5 + PostgreSQL/Prisma + SSRF Guards + K8s)',
-      'Amrutam Backend, HROne FastAPI & Spring Boot HR Systems',
+      'Enterprise HR (Java Spring Boot 3 + Angular) & HROne FastAPI',
     ],
-    highlightedSkills: [
-      'TypeScript & Node.js',
-      'Java & Spring Boot 3',
-      'Python & FastAPI',
-      'React & Next.js',
-      'REST APIs & Auth',
-      'Docker & Kubernetes',
+    highlightedSkills: ['Java', 'TypeScript', 'React', 'Node.js', 'Spring Boot 3'],
+  },
+  DBA: {
+    id: 'DBA',
+    label: 'SQL & Databases',
+    shortTag: 'MySQL · InnoDB · PostgreSQL · ClickHouse',
+    fullTitle: 'Software Trainee (Database) & SQL Developer',
+    headline:
+      'Hands-on database internship experience across MySQL, InnoDB Cluster, backups, and SQL validation.',
+    intro:
+      'Software Trainee (Database) Intern at Vision Waves Technologies (Jun–Aug 2026) supporting Dev, QA, SIT, Demo, and Production workflows across MySQL, InnoDB Cluster, GTID, binlogs, ClickHouse, PostgreSQL, Linux, Docker, and Kubernetes.',
+    highlights: [
+      'Software Trainee (Database), Jun to Aug 2026 — Vision Waves Technologies',
+      'MySQL InnoDB Cluster · GTID · Binary Logs · Slow-Query Checks',
+      'mysqldump & MySQL Shell Backup/Restore · Linux & K8s Health Checks',
     ],
+    highlightedSkills: ['SQL', 'MySQL 8.0 & InnoDB', 'PostgreSQL & Supabase', 'ClickHouse'],
   },
   DESIGN: {
     id: 'DESIGN',
-    label: 'UI/UX Design with Figma',
-    shortTag: 'Figma · Wireframes · Design Systems · Prototypes',
-    fullTitle: 'UI/UX Designer (Supporting Specialization)',
-    headline:
-      'Translating complex workflows into clear wireframes, component tokens, and Figma prototypes.',
+    label: 'Design Skills',
+    shortTag: 'Figma · Wireframes · Prototypes',
+    fullTitle: 'UI/UX Design (Supporting Skill)',
+    headline: 'Supporting UI/UX design skills with Figma wireframes and clickable prototypes.',
     intro:
-      'Supporting specialization backed by the What if Design UI & UX Fellowship (April 2025) and clickable Figma prototypes across fintech (FlowPay), e-commerce (Bloomify, Makeup Kit), and fitness tracking.',
+      'Completed UI and UX Fellowship at What if Design (April 2025) and designed Figma prototypes (Bloomify, Fitness App, Makeup Kit, FlowPay) supporting full-stack frontend work.',
     highlights: [
       'UI and UX Fellowship — What if Design (Apr 2025)',
-      'Clickable Figma Prototypes (Bloomify, Fitness App, Makeup Kit)',
-      'FlowPay Wallet & Security PIN Interface System',
+      'Figma Prototypes: Bloomify, Fitness App, Makeup Kit, FlowPay',
     ],
-    highlightedSkills: [
-      'Figma Prototyping',
-      'Wireframing & User Flows',
-      'Visual Hierarchy & Tokens',
-      'Tailwind CSS Implementation',
-    ],
+    highlightedSkills: ['Figma', 'Tailwind CSS', 'React'],
   },
 };
 
@@ -144,8 +103,8 @@ export interface ExperienceItem {
   environments: string[];
   summary: string;
   whatIDid: string[];
+  measuredOutcomes: string[];
   tools: string[];
-  impact: string;
   pillars: {
     title: string;
     points: string[];
@@ -155,18 +114,23 @@ export interface ExperienceItem {
 export const EXPERIENCE: ExperienceItem[] = [
   {
     id: 'vision-waves-trainee',
-    role: 'Software Trainee (DBA) Intern',
+    role: 'Software Trainee (Database)',
     company: 'Vision Waves Technologies',
-    period: 'Jun – Aug 2026',
+    period: 'Jun to Aug 2026',
     location: 'India · Multi-Environment Operations',
     environments: ['Development', 'QA', 'SIT', 'Demo', 'Production'],
     summary:
-      'Supported database and application operations across five lifecycle environments—executing MySQL, InnoDB Cluster, ClickHouse, backup/restore validation, and Linux/Kubernetes server health checks.',
+      'Completed hands-on database operations internship supporting MySQL, InnoDB Cluster, ClickHouse, PostgreSQL, backup/restore checks, and Linux/Kubernetes server diagnostics across five lifecycle environments.',
     whatIDid: [
-      'Worked with MySQL, InnoDB, InnoDB Cluster, MySQL Router, and Group Replication health checks alongside GTID and binary log inspection.',
-      'Authored and executed SQL validation queries (joins, aggregations, schema checks, and transaction verification) across test and staging schemas.',
-      'Verified backup and restore workflows using mysqldump and MySQL Shell, checking post-migration row counts and schema consistency.',
-      'Observed and supported Linux/Unix server checks, Docker containers, Kubernetes pod readiness/status, Jenkins CI/CD post-deploy checks, and MySQL monitoring concepts (Prometheus exporter / PMM client).',
+      'Executed SQL validation queries (joins, aggregations, schema checks, and transaction consistency checks) across Development, QA, SIT, Demo, and Production schemas.',
+      'Checked MySQL 8.0 status variables, InnoDB Cluster / Group Replication quorum via MySQL Shell, GTID progression, binary logs, and error/slow-query logs.',
+      'Performed and verified logical backups and isolated test-schema restores using mysqldump and MySQL Shell alongside post-migration row-count checks.',
+      'Checked Linux server health, Docker containers, Kubernetes pod readiness (CrashLoopBackOff / Terminating diagnostics), Jenkins post-deployment checks, and explored MySQL monitoring with Prometheus exporter / PMM client.',
+    ],
+    measuredOutcomes: [
+      'Supported database operations across all 5 lifecycle environments (Dev, QA, SIT, Demo, Production).',
+      'Verified backup restore integrity across isolated test schemas via row-count and constraint SQL audits prior to migrations.',
+      'Automated routine schema drift and post-deployment validation checks using Python and shell scripts.',
     ],
     tools: [
       'MySQL 8.0',
@@ -179,46 +143,18 @@ export const EXPERIENCE: ExperienceItem[] = [
       'Linux & Docker',
       'Kubernetes & Jenkins',
     ],
-    impact:
-      'Built strong operational fundamentals in database consistency, backup verification, replication health, and application-to-database troubleshooting.',
     pillars: [
       {
-        title: 'Database Administration & SQL Validation',
+        title: 'Database Operations & SQL Validation',
         points: [
           'Supported MySQL, InnoDB Cluster, MySQL Router, GTID, and binlog verification checks alongside ClickHouse and PostgreSQL connectivity tasks.',
           'Verified mysqldump and MySQL Shell backup/restore consistency across Development, QA, SIT, Demo, and Production validation workflows.',
         ],
       },
       {
-        title: 'Linux, Containers & Monitoring Checks',
+        title: 'Linux, Containers & Post-Deploy Checks',
         points: [
           'Checked Linux/Unix servers, Docker containers, Kubernetes pod readiness, and Jenkins CI/CD post-deployment smoke validations.',
-        ],
-      },
-    ],
-  },
-  {
-    id: 'btech-cse-degree',
-    role: 'B.Tech in Computer Science & Engineering',
-    company: 'Lovely Professional University',
-    period: 'Jul 2023 – May 2026',
-    location: 'Phagwara, Punjab',
-    environments: ['DBMS', 'Java & Full-Stack', 'Cloud Foundations'],
-    summary:
-      'Completed B.Tech in Computer Science and Engineering with core coursework in Database Management Systems, Operating Systems, Software Engineering, and full-stack project development.',
-    whatIDid: [
-      'Engineered database-backed software applications in PostgreSQL, MySQL, and MongoDB using Java Spring Boot, Node.js/Express, Next.js, and FastAPI.',
-      'Completed What if Design UI and UX Fellowship (April 2025) and NPTEL Cloud Computing coursework.',
-      'Practiced relational normalization, composite indexing, SQL query tuning, and containerized deployments.',
-    ],
-    tools: ['Java', 'SQL & DBMS', 'PostgreSQL', 'TypeScript', 'Docker', 'Git & GitHub'],
-    impact:
-      'Graduated May 2026 with verified public GitHub repositories across database engineering, backend APIs, and full-stack web apps.',
-    pillars: [
-      {
-        title: 'Computer Science & Database Systems Foundation',
-        points: [
-          'Completed B.Tech CSE (May 2026) building normalized SQL/NoSQL schemas, backend APIs, and full-stack web applications.',
         ],
       },
     ],
@@ -234,138 +170,61 @@ export interface SkillNode {
   detail: string;
 }
 
-export interface HighlightItem {
-  id: string;
-  tag: string;
-  text: string;
-}
-
-export const HIGHLIGHTS: HighlightItem[] = [
-  {
-    id: 'dba-intern-ops',
-    tag: 'DBA Internship',
-    text: 'Supported MySQL InnoDB Cluster, GTID, binlog checks, ClickHouse queries, and backup/restore validation across 5 environments at Vision Waves Technologies.',
-  },
-  {
-    id: 'db-backend-projects',
-    tag: 'Data & Backend Systems',
-    text: 'Built PostgreSQL schemas with range partitioning and composite/GIN indexes, MongoDB unique compound indexes, and SSRF-safe APIs on GitHub.',
-  },
-  {
-    id: 'live-jalaganga-app',
-    tag: 'Full-Stack Shipped',
-    text: 'Shipped Jalaganga Borewells ERP (Next.js + Supabase PostgreSQL + offline fallback) live on Vercel replacing three disconnected manual forms.',
-  },
-];
-
 export interface SkillGroup {
-  id:
-    | 'Databases & Data Systems'
-    | 'Backend & APIs'
-    | 'Frontend Engineering'
-    | 'UI/UX Design (Figma)'
-    | 'Cloud, Linux & DevOps';
+  id: 'Languages' | 'Frontend' | 'Backend' | 'Databases' | 'Tools';
   title: string;
-  roleRelevance: RoleKey[];
   summary: string;
   items: SkillNode[];
 }
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    id: 'Databases & Data Systems',
-    title: 'Databases & Data Systems',
-    roleRelevance: ['DBA', 'FULL-STACK'],
-    summary:
-      'Relational and analytical databases, backup/restore checks, SQL validation, and schema indexing.',
+    id: 'Languages',
+    title: 'Languages',
+    summary: 'Core programming and query languages used across backend, frontend, and database tasks.',
     items: [
       {
-        name: 'MySQL & InnoDB',
-        level: 'Used Directly',
-        icon: 'mysql',
-        detail: 'Used directly during DBA internship for SQL validation, error/slow-query log checks, and table diagnostics.',
-      },
-      {
-        name: 'MySQL Shell & mysqldump',
+        name: 'SQL',
         level: 'Used Directly',
         icon: 'database',
-        detail: 'Used for logical backups, isolated schema restore checks, and row-count validation.',
+        detail: 'Complex joins, aggregations, constraints, partitioning, indexing, and schema validation.',
       },
       {
-        name: 'PostgreSQL & Supabase',
-        level: 'Used Directly',
-        icon: 'postgresql',
-        detail: 'Used directly in Jalaganga ERP, StrataPulse (Prisma), and Amrutam (range partitioning, composite & GIN indexes).',
-      },
-      {
-        name: 'InnoDB Cluster, GTID & Binlogs',
-        level: 'Working',
-        icon: 'mysql',
-        detail: 'Supported cluster health checks, MySQL Router status, GTID verification, and binary log inspection concepts.',
-      },
-      {
-        name: 'ClickHouse',
-        level: 'Working',
-        icon: 'clickhouse',
-        detail: 'Worked alongside MySQL InnoDB environments during Vision Waves Technologies internship.',
-      },
-      {
-        name: 'MongoDB',
-        level: 'Working',
-        icon: 'mongodb',
-        detail: 'Built compound unique indexes, aggregation pipelines ($setWindowFields), and Mongoose schemas in GitHub projects.',
-      },
-      {
-        name: 'Prometheus / PMM, SQL Server, Oracle, Redis',
-        level: 'Explored',
-        icon: 'redis',
-        detail: 'Explored MySQL monitoring concepts (Prometheus exporter / PMM client) and routine connectivity checks.',
-      },
-    ],
-  },
-  {
-    id: 'Backend & APIs',
-    title: 'Backend & APIs',
-    roleRelevance: ['FULL-STACK', 'DBA'],
-    summary: 'Typed REST APIs, input validation, authentication boundaries, and database integration.',
-    items: [
-      {
-        name: 'Node.js & Express.js',
-        level: 'Used Directly',
-        icon: 'nodejs',
-        detail: 'Built StrataPulse (Express 5 + Zod + JWT/RBAC), Amrutam Telemedicine Backend, and TaskFlow Pro.',
-      },
-      {
-        name: 'Java & Spring Boot 3',
+        name: 'Java',
         level: 'Used Directly',
         icon: 'java',
-        detail: 'Built Enterprise HR Management REST APIs using Spring Data JPA, Hibernate, and DTO validation.',
+        detail: 'Object-oriented backend development with Spring Boot 3, JPA, and DTO validation.',
       },
       {
-        name: 'Python & FastAPI',
+        name: 'TypeScript',
+        level: 'Used Directly',
+        icon: 'typescript',
+        detail: 'Strict typed full-stack development across React, Next.js, and Express APIs.',
+      },
+      {
+        name: 'JavaScript (ES6+)',
+        level: 'Used Directly',
+        icon: 'javascript',
+        detail: 'Async APIs, DOM manipulation, Node.js services, and React state management.',
+      },
+      {
+        name: 'Python',
         level: 'Working',
         icon: 'python',
-        detail: 'Built HROne Attendance & Analytics FastAPI service plus Python validation scripts during internship.',
-      },
-      {
-        name: 'REST APIs, OpenAPI & Security',
-        level: 'Working',
-        icon: 'spring',
-        detail: 'OpenAPI 3.0.3 specs, bcrypt/JWT auth isolation, and private-CIDR SSRF probe validation.',
+        detail: 'FastAPI REST services (HROne Attendance API) and operational DB validation scripts.',
       },
     ],
   },
   {
-    id: 'Frontend Engineering',
-    title: 'Frontend Engineering',
-    roleRelevance: ['FULL-STACK', 'DESIGN'],
-    summary: 'Responsive web interfaces connected cleanly to SQL and REST backends.',
+    id: 'Frontend',
+    title: 'Frontend',
+    summary: 'Modern component architectures, responsive styling, and state-driven user interfaces.',
     items: [
       {
-        name: 'React.js & TypeScript',
+        name: 'React',
         level: 'Used Directly',
         icon: 'react',
-        detail: 'Built interactive SPAs, dashboards, and client-side SQLite WASM tools with strict TypeScript.',
+        detail: 'Built TaskFlow Pro, interactive dashboards, and this portfolio with hooks and routing.',
       },
       {
         name: 'Next.js (App Router)',
@@ -374,80 +233,133 @@ export const SKILL_GROUPS: SkillGroup[] = [
         detail: 'Used in Jalaganga Borewells ERP (live on Vercel) and StrataPulse SRE UI.',
       },
       {
-        name: 'Tailwind CSS & HTML5/CSS3',
+        name: 'Tailwind CSS',
         level: 'Used Directly',
         icon: 'tailwind',
-        detail: 'Responsive layouts, accessible focus states, and clean component styling.',
+        detail: 'Accessible responsive layouts, contrast tokens, and component systems.',
       },
       {
-        name: 'Angular & RxJS',
+        name: 'HTML5 & CSS3',
+        level: 'Used Directly',
+        icon: 'html5',
+        detail: 'Semantic landmarks, CSS grid/flexbox, and print-ready invoice stylesheets.',
+      },
+      {
+        name: 'Angular',
         level: 'Working',
         icon: 'angular',
-        detail: 'Built Enterprise HR CRUD views paired with Spring Boot REST endpoints.',
+        detail: 'Built Enterprise HR Management frontend views with TypeScript and RxJS.',
       },
     ],
   },
   {
-    id: 'UI/UX Design (Figma)',
-    title: 'UI/UX Design (Figma)',
-    roleRelevance: ['DESIGN', 'FULL-STACK'],
-    summary: 'Supporting specialization in wireframing, visual hierarchy, and interactive Figma prototypes.',
+    id: 'Backend',
+    title: 'Backend',
+    summary: 'Modular REST APIs, authentication, validation, and data-layer integration.',
     items: [
       {
-        name: 'Figma & Interactive Prototyping',
+        name: 'Node.js & Express.js',
         level: 'Used Directly',
-        icon: 'figma',
-        detail: 'Created clickable Figma prototypes (Bloomify, Fitness App, Makeup Kit) and FlowPay wallet screens.',
+        icon: 'nodejs',
+        detail: 'StrataPulse (Express 5 + SSRF guard), Amrutam Backend, and TaskFlow Pro REST APIs.',
       },
       {
-        name: 'Wireframing & Visual Hierarchy',
+        name: 'Spring Boot 3',
         level: 'Used Directly',
-        icon: 'figma',
-        detail: 'Structured user journeys from low-fidelity wireframes to consistent token-based UI layouts.',
+        icon: 'spring',
+        detail: 'REST controllers, Spring Data JPA, Hibernate, and bean validation in Enterprise HR.',
       },
       {
-        name: 'Design Systems & Accessibility',
+        name: 'FastAPI',
         level: 'Working',
-        icon: 'tailwind',
-        detail: 'Typography, spacing, color contrast, and responsive grid alignment.',
+        icon: 'python',
+        detail: 'Built attendance tracking & MongoDB aggregation analytics API with OpenAPI docs.',
+      },
+      {
+        name: 'REST APIs, Zod & JWT',
+        level: 'Used Directly',
+        icon: 'nodejs',
+        detail: 'OpenAPI contracts, Zod schema checks, bcrypt hashing, and JWT/RBAC auth.',
       },
     ],
   },
   {
-    id: 'Cloud, Linux & DevOps',
-    title: 'Cloud, Linux & DevOps',
-    roleRelevance: ['DBA', 'FULL-STACK'],
-    summary: 'Server health checks, container workflows, Kubernetes troubleshooting concepts, and CI/CD.',
+    id: 'Databases',
+    title: 'Databases',
+    summary: 'Relational & analytical databases, schema design, indexing, backups, and diagnostics.',
     items: [
       {
-        name: 'Linux / Unix & Shell',
+        name: 'MySQL 8.0 & InnoDB',
+        level: 'Used Directly',
+        icon: 'mysql',
+        detail: 'SQL validation, InnoDB Cluster / Router checks, GTID, binlogs, and slow-query review.',
+      },
+      {
+        name: 'PostgreSQL & Supabase',
+        level: 'Used Directly',
+        icon: 'postgresql',
+        detail: 'Prisma schemas, monthly range partitioning, partial/GIN indexes, and production SQL.',
+      },
+      {
+        name: 'MongoDB',
+        level: 'Working',
+        icon: 'mongodb',
+        detail: 'Compound unique indexes for concurrency safety and $setWindowFields aggregations.',
+      },
+      {
+        name: 'ClickHouse',
+        level: 'Working',
+        icon: 'clickhouse',
+        detail: 'Worked alongside MySQL InnoDB environments during Vision Waves DBA internship.',
+      },
+      {
+        name: 'SQLite (WASM) & Redis',
+        level: 'Explored',
+        icon: 'redis',
+        detail: 'In-browser SQLite query benchmarking plus explored Redis/SQL Server/Oracle connectivity.',
+      },
+    ],
+  },
+  {
+    id: 'Tools',
+    title: 'Tools',
+    summary: 'Database utilities, Linux servers, containers, CI/CD, and monitoring tools.',
+    items: [
+      {
+        name: 'Git & GitHub',
+        level: 'Used Directly',
+        icon: 'git',
+        detail: 'Version control, branching, documentation, and 40+ public repositories.',
+      },
+      {
+        name: 'MySQL Shell & mysqldump',
+        level: 'Used Directly',
+        icon: 'database',
+        detail: 'Cluster status checks, consistent logical dumps, and isolated restore testing.',
+      },
+      {
+        name: 'Linux / Unix CLI',
         level: 'Used Directly',
         icon: 'linux',
-        detail: 'Used during DBA internship for log inspection, service checks, and shell automation.',
+        detail: 'Log inspection, service troubleshooting, and shell validation scripts.',
       },
       {
-        name: 'Docker & Docker Compose',
+        name: 'Docker & Compose',
         level: 'Used Directly',
         icon: 'docker',
-        detail: 'Containerized multi-service backends and databases across GitHub projects and internship tasks.',
+        detail: 'Containerized backend/database setups across StrataPulse, Amrutam, and internship tasks.',
       },
       {
-        name: 'Kubernetes',
+        name: 'Kubernetes & Jenkins',
         level: 'Working',
         icon: 'kubernetes',
-        detail: 'Checked pod health, readiness probes, CrashLoopBackOff/Terminating states, and repo k8s/ manifests.',
+        detail: 'Pod readiness/CrashLoopBackOff diagnostics, k8s/ manifests, and CI/CD smoke checks.',
       },
       {
-        name: 'Jenkins CI/CD',
-        level: 'Working',
-        icon: 'jenkins',
-        detail: 'Supported post-deployment database and application smoke checks after pipeline runs.',
-      },
-      {
-        name: 'AWS RDS, Azure DB & Terraform',
+        name: 'Prometheus & PMM Client',
         level: 'Explored',
         icon: 'cloud',
-        detail: 'Explored managed DB connectivity checks, Terraform IaC configs in repos, and NPTEL Cloud Computing.',
+        detail: 'Explored MySQL monitoring concepts using mysqld_exporter and PMM.',
       },
     ],
   },
@@ -491,12 +403,13 @@ export interface CertificationItem {
 
 export const CERTIFICATIONS: CertificationItem[] = [
   {
-    id: 'ui-ux-fellowship',
-    title: 'UI and UX Fellowship',
-    issuer: 'What if Design',
-    dateOrScope: 'April 2025',
-    category: 'UI/UX Design',
-    note: 'End-to-end product thinking balancing user desirability, technical feasibility, and clarity.',
+    id: 'google-cloud-cert',
+    title: 'Google Cloud Coursework',
+    issuer: 'Google Cloud',
+    dateOrScope: 'Course details pending confirmation',
+    category: 'Cloud & Systems',
+    note: 'Exact badge title, completion year, and verification URL tracked in docs/MISSING.md.',
+    isPendingVerification: true,
   },
   {
     id: 'nptel-cloud-computing',
@@ -508,12 +421,11 @@ export const CERTIFICATIONS: CertificationItem[] = [
     isPendingVerification: true,
   },
   {
-    id: 'google-cloud-cert',
-    title: 'Google Cloud Coursework',
-    issuer: 'Google Cloud',
-    dateOrScope: 'Course details pending confirmation',
-    category: 'Cloud & Systems',
-    note: 'Exact badge title, year, and verification URL flagged in docs/MISSING.md for confirmation.',
-    isPendingVerification: true,
+    id: 'ui-ux-fellowship',
+    title: 'UI and UX Fellowship',
+    issuer: 'What if Design',
+    dateOrScope: 'April 2025',
+    category: 'UI/UX Design',
+    note: 'Supporting UI/UX specialization covering user flows, wireframing, and Figma prototyping.',
   },
 ];

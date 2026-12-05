@@ -286,7 +286,7 @@ export function ProjectVisualPreview({
     <div className="space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div
-          className="inline-flex items-center rounded-full border border-[#244B3C]/15 bg-[#EFEDE2] p-0.5 text-[11px]"
+          className="inline-flex items-center rounded-full border border-[#244B3C]/15 bg-[#EFEDE2] p-0.5 text-[0.88rem]"
           role="group"
           aria-label="Project visual mode"
         >
@@ -299,7 +299,7 @@ export function ProjectVisualPreview({
                 : 'text-[#54635A] hover:text-[#26332D]'
             }`}
           >
-            <Database className="h-3 w-3" aria-hidden="true" />
+            <Database className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{hasRealScreenshot ? 'App Screenshot' : 'Schema & Diagram'}</span>
           </button>
           <button
@@ -311,12 +311,12 @@ export function ProjectVisualPreview({
                 : 'text-[#54635A] hover:text-[#26332D]'
             }`}
           >
-            <GitBranch className="h-3 w-3" aria-hidden="true" />
+            <GitBranch className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Data Flow</span>
           </button>
         </div>
 
-        <span className="text-[11px] font-medium text-[#54635A]">
+        <span className="text-[0.86rem] font-medium text-[#54635A]">
           {hasRealScreenshot ? 'Verified UI Capture' : 'Architecture Blueprint'}
         </span>
       </div>
@@ -347,7 +347,7 @@ export function ProjectVisualPreview({
         )
       ) : (
         <div
-          className={`flex w-full flex-col justify-between rounded-2xl border border-[#244B3C]/15 bg-[#EFEDE2]/85 p-4 text-xs ${
+          className={`flex w-full flex-col justify-between rounded-2xl border border-[#244B3C]/15 bg-[#EFEDE2]/85 p-4 text-[0.92rem] ${
             tall ? 'min-h-[16rem]' : 'min-h-[13rem]'
           }`}
         >
@@ -357,15 +357,15 @@ export function ProjectVisualPreview({
                 key={step.label}
                 className="rounded-xl border border-[#244B3C]/12 bg-[#FFFEFA] px-3 py-2.5"
               >
-                <div className="font-mono text-[10px] font-semibold text-[#9E5532]">
+                <div className="font-mono text-[0.82rem] font-semibold text-[#9E5532]">
                   Stage 0{i + 1}
                 </div>
                 <div className="mt-0.5 font-bold text-[#26332D]">{step.label}</div>
-                <div className="text-[11px] text-[#54635A]">{step.sublabel}</div>
+                <div className="text-[0.86rem] text-[#54635A]">{step.sublabel}</div>
               </div>
             ))}
           </div>
-          <div className="mt-3 border-t border-[#244B3C]/10 pt-2 text-[11px] text-[#54635A]">
+          <div className="mt-3 border-t border-[#244B3C]/10 pt-2 text-[0.88rem] text-[#54635A]">
             {project.proofSpec.verificationNote}
           </div>
         </div>

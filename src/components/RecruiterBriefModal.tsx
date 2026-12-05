@@ -149,14 +149,14 @@ export function RecruiterBriefModal() {
       <div className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-[#244B3C]/20 bg-[#F6F4EC] text-[#26332D] shadow-2xl">
         <div className="flex items-start justify-between gap-4 border-b border-[#244B3C]/12 bg-[#EFEDE2] px-6 py-5">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#244B3C]/20 bg-[#DDE8D9] px-3 py-0.5 text-[11px] font-semibold text-[#244B3C]">
-              <Share2 className="h-3 w-3 text-[#C57C56]" aria-hidden="true" />
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#244B3C]/20 bg-[#DDE8D9] px-3 py-0.5 text-[0.86rem] font-semibold text-[#244B3C]">
+              <Share2 className="h-3.5 w-3.5 text-[#C57C56]" aria-hidden="true" />
               <span>Recruiter Brief &amp; Share Kit</span>
             </div>
             <h2 className="mt-2 font-display text-2xl font-normal text-[#26332D]">
               Share Portfolio Summary
             </h2>
-            <p className="mt-1 text-xs text-[#54635A]">
+            <p className="mt-1 text-[0.92rem] text-[#54635A]">
               Copy a concise, verified candidate brief or shareable role link.
             </p>
           </div>
@@ -173,21 +173,21 @@ export function RecruiterBriefModal() {
         <div className="flex-1 space-y-5 overflow-y-auto p-6">
           <div className="rounded-2xl border border-[#244B3C]/20 bg-[#DDE8D9]/55 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#244B3C]">
+              <span className="text-[0.86rem] font-bold uppercase tracking-wider text-[#244B3C]">
                 Availability &amp; Tracks
               </span>
-              <span className="inline-flex items-center gap-1 text-xs font-medium text-[#26332D]">
+              <span className="inline-flex items-center gap-1 text-[0.9rem] font-medium text-[#26332D]">
                 <MapPin className="h-3.5 w-3.5 text-[#C57C56]" aria-hidden="true" />
                 <span>{HIRING_LOGISTICS.locations}</span>
               </span>
             </div>
-            <p className="mt-2 text-xs text-[#3D4E45]">{HIRING_LOGISTICS.targetTracks}</p>
+            <p className="mt-2 text-[0.92rem] text-[#3D4E45]">{HIRING_LOGISTICS.targetTracks}</p>
           </div>
 
           <div className="rounded-2xl border border-[#244B3C]/12 bg-[#FFFEFA] p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#9E5532]">
-                <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <div className="inline-flex items-center gap-1.5 text-[0.88rem] font-bold uppercase tracking-wider text-[#9E5532]">
+                <Link2 className="h-4 w-4" aria-hidden="true" />
                 <span>Tailored Focus Links</span>
               </div>
             </div>
@@ -208,14 +208,14 @@ export function RecruiterBriefModal() {
                     }`}
                   >
                     <div className="flex w-full items-center justify-between gap-2">
-                      <span className="text-xs font-bold text-[#26332D]">{opt.title}</span>
+                      <span className="text-[0.9rem] font-bold text-[#26332D]">{opt.title}</span>
                       {isCopied ? (
                         <Check className="h-3.5 w-3.5 text-[#244B3C]" aria-hidden="true" />
                       ) : (
                         <Copy className="h-3.5 w-3.5 text-[#54635A]" aria-hidden="true" />
                       )}
                     </div>
-                    <span className="mt-1 font-mono text-[10px] text-[#54635A]">
+                    <span className="mt-1 font-mono text-[0.82rem] text-[#54635A]">
                       {isCopied ? 'Copied!' : `/?role=${opt.query}`}
                     </span>
                   </button>
@@ -228,7 +228,7 @@ export function RecruiterBriefModal() {
             <button
               type="button"
               onClick={handleNativeShare}
-              className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-[#244B3C] px-4 py-2 text-xs font-semibold text-[#F6F4EC] transition hover:bg-[#1B3B2F]"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#244B3C] px-4 py-2 text-[0.9rem] font-semibold text-[#F6F4EC] transition hover:bg-[#1B3B2F]"
             >
               <Share2 className="h-4 w-4" aria-hidden="true" />
               <span>Share View</span>
@@ -237,7 +237,7 @@ export function RecruiterBriefModal() {
             <button
               type="button"
               onClick={handleCopyUrl}
-              className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full border border-[#244B3C]/20 bg-[#FFFEFA] px-4 py-2 text-xs font-semibold text-[#26332D] transition hover:border-[#244B3C]"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[#244B3C]/20 bg-[#FFFEFA] px-4 py-2 text-[0.9rem] font-semibold text-[#26332D] transition hover:border-[#244B3C]"
             >
               {copiedUrl ? (
                 <Check className="h-4 w-4 text-[#244B3C]" aria-hidden="true" />
@@ -250,7 +250,7 @@ export function RecruiterBriefModal() {
             <a
               href={PERSON.links.cvPdf}
               download="Banoth_Anil_Kumar_CV.pdf"
-              className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full border border-[#244B3C]/20 bg-[#DDE8D9] px-4 py-2 text-xs font-semibold text-[#244B3C] transition hover:bg-[#244B3C] hover:text-[#F6F4EC]"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[#244B3C]/20 bg-[#DDE8D9] px-4 py-2 text-[0.9rem] font-semibold text-[#244B3C] transition hover:bg-[#244B3C] hover:text-[#F6F4EC]"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
               <span>Download CV</span>
@@ -260,7 +260,7 @@ export function RecruiterBriefModal() {
           <div className="rounded-2xl border border-[#244B3C]/12 bg-[#FFFEFA] p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <div className="text-xs font-bold uppercase tracking-wider text-[#9E5532]">
+                <div className="text-[0.88rem] font-bold uppercase tracking-wider text-[#9E5532]">
                   Copyable Candidate Summary
                 </div>
               </div>
@@ -270,7 +270,7 @@ export function RecruiterBriefModal() {
                     key={r}
                     type="button"
                     onClick={() => setActiveRole(r)}
-                    className={`rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
+                    className={`rounded-full px-3 py-1 text-[0.84rem] font-semibold transition ${
                       activeRole === r
                         ? 'bg-[#244B3C] text-[#F6F4EC]'
                         : 'text-[#54635A] hover:text-[#26332D]'
@@ -282,7 +282,7 @@ export function RecruiterBriefModal() {
               </div>
             </div>
 
-            <pre className="mt-4 max-h-48 overflow-y-auto whitespace-pre-wrap rounded-2xl border border-[#244B3C]/10 bg-[#F6F4EC] p-4 font-mono text-[11px] leading-relaxed text-[#3D4E45]">
+            <pre className="mt-4 max-h-48 overflow-y-auto whitespace-pre-wrap rounded-2xl border border-[#244B3C]/10 bg-[#F6F4EC] p-4 font-mono text-[0.85rem] leading-relaxed text-[#3D4E45]">
               {pitchText}
             </pre>
 
@@ -290,12 +290,12 @@ export function RecruiterBriefModal() {
               <button
                 type="button"
                 onClick={handleCopyPitch}
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#244B3C] px-4 py-1.5 text-xs font-semibold text-[#F6F4EC] transition hover:bg-[#1B3B2F]"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#244B3C] px-4 py-1.5 text-[0.9rem] font-semibold text-[#F6F4EC] transition hover:bg-[#1B3B2F]"
               >
                 {copiedPitch ? (
-                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Check className="h-4 w-4" aria-hidden="true" />
                 ) : (
-                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Copy className="h-4 w-4" aria-hidden="true" />
                 )}
                 <span>{copiedPitch ? 'Summary Copied' : 'Copy Summary'}</span>
               </button>
@@ -303,16 +303,16 @@ export function RecruiterBriefModal() {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#244B3C]/20 bg-[#FFFEFA] px-3.5 py-1.5 text-xs font-medium text-[#3D4E45] hover:border-[#244B3C]"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#244B3C]/20 bg-[#FFFEFA] px-4 py-1.5 text-[0.9rem] font-medium text-[#3D4E45] hover:border-[#244B3C]"
               >
-                <Printer className="h-3.5 w-3.5" aria-hidden="true" />
+                <Printer className="h-4 w-4" aria-hidden="true" />
                 <span>Print Page</span>
               </button>
             </div>
           </div>
 
           <div className="rounded-2xl border border-[#244B3C]/12 bg-[#FFFEFA] p-5">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#244B3C]">
+            <div className="inline-flex items-center gap-1.5 text-[0.9rem] font-bold text-[#244B3C]">
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
               <span>Security &amp; Verification Standards</span>
             </div>
@@ -322,15 +322,15 @@ export function RecruiterBriefModal() {
                   key={item.area}
                   className="rounded-xl border border-[#244B3C]/10 bg-[#F6F4EC] p-3"
                 >
-                  <div className="text-xs font-bold text-[#26332D]">{item.area}</div>
-                  <p className="mt-1 text-xs leading-relaxed text-[#54635A]">{item.control}</p>
+                  <div className="text-[0.92rem] font-bold text-[#26332D]">{item.area}</div>
+                  <p className="mt-1 text-[0.88rem] leading-relaxed text-[#54635A]">{item.control}</p>
                 </div>
               ))}
             </div>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#244B3C]/12 bg-[#EFEDE2] px-6 py-3.5 text-xs text-[#54635A]">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#244B3C]/12 bg-[#EFEDE2] px-6 py-3.5 text-[0.88rem] text-[#54635A]">
           <span>Grounded strictly in verified portfolio records</span>
           <div className="flex items-center gap-4 font-semibold">
             <a
